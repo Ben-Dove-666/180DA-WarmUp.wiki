@@ -74,7 +74,7 @@ Here is a concise answer: OpenCV usually reads picture in a RGB format. The RGB 
 
 "'Hue' represents the color, 'Saturation' represents the amount to which that respective color is mixed with white and 'Value' represents the amount to which that respective color is mixed with black (Gray level)."
 
-In the HSV space, different colors are represented by the "Hue" value, with "Saturation" and "Value" influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors, provided by a in depth article on color space transformation written by OpenCV themselves (https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
+In the HSV space, color is represented by the "Hue" value. "Saturation" and "Value" of a color are influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors, provided by a in depth article on color space transformation published by OpenCV (https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
 
 * Orange  0-22
 * Yellow 22- 38
@@ -83,7 +83,11 @@ In the HSV space, different colors are represented by the "Hue" value, with "Sat
 * Violet 130-160
 * Red 160-179
 
+Ok. let's define a range of HSV values that our desired object will fall between:
 
+`lower_blue = np.array([80,50,50]) `
 
+`upper_blue = np.array([130,255,255])`
 
+lower_blue is the lower range of the blue color I want capture, upper_blue is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here we have a lower hue limit of 80 and upper hue limit of 130. So that loosely encompasses the entire range of blue colors. As with Saturation and Value, I derived above values by intuition and trial and error. It is worth noting that trial and error is the best way to find a desirable range for the color you want to capture. 
 
