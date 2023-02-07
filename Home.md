@@ -42,3 +42,16 @@ Notice how the (base) in front of the directory changed into (testenv). Now you 
 
 ### Now that You have created and activated your environment for the project, let's install the necessary packages for the project!
 
+For this project, You will mainly need OpenCV. What is OpenCV? Here is a quote from their official website (https://opencv.org/about/):
+
+"OpenCV (Open Source Computer Vision Library) is an open source computer vision and machine learning software library. OpenCV was built to provide a common infrastructure for computer vision applications and to accelerate the use of machine perception in the commercial products."
+
+Cool. OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision. We will be using a few functions from it in this tutorial. Before we go into detail on that, let's first install it.
+
+With your anaconda power prompt open and environment activated from last step, type in `conda install -c menpo opencv`
+
+![image](https://user-images.githubusercontent.com/107218842/217174233-57d2d747-dcde-4c28-8b0f-0962310f30dd.png)
+
+
+
+
