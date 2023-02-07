@@ -13,13 +13,18 @@ Now I am not here to discuss the ethics of surveillance cameras being able to te
 
 ## What you need:
 * A working laptop with a webcam 
-* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:https://docs.anaconda.com/anaconda/install/index.html)
+* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:(https://docs.anaconda.com/anaconda/install/index.html)
+* Disclaimer: the author has been a **lifelong windows user ** If who is reading this is currently operating with a MAC or linux, there might be little I can do for you. 
 
+## Let's get right into it!
 
 ### step 1: setting up the environment, installing OpenCV2
 
-Let's get right into it!
+
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
-To create a new environment in anaconda, open up "Anaconda power shell prompt"
+To create a new environment in anaconda, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar)
+
+![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
+
