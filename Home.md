@@ -140,5 +140,8 @@ cv2.destroyAllWindows()
 
 It is worth noting that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
 
+Here is the output image:
+<img src="https://user-images.githubusercontent.com/107218842/217359694-aeb00156-532e-461e-83ba-0f0f8ff77739.png" width="500" height="300">
 
+As you can see, the inrange function has 
 
