@@ -20,8 +20,6 @@ Now I am not here to discuss the ethics of surveillance cameras being able to te
 
 ### step 1: setting up the environment, installing OpenCV2
 
-
-
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
 To create a new environment in anaconda, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar)
@@ -64,7 +62,9 @@ Before we jump into a video stream, let's begin by thinking about one frame in t
 
 The very first step in recognizing the mono-colored object is to transform the color space of the picture. You can do this by using the `cv.cvtColor` function in OpenCV (https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12)
 
-`hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)`
+``` python
+hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)
+```
 
 What the line above does is it transform the picture stored in "picture" from RGB color space to HSV color space. Why do we this? 
 
@@ -85,12 +85,44 @@ In the HSV space, color is represented by the "Hue" value. "Saturation" and "Val
 
 Ok. let's define a range of HSV values that our desired object will fall between:
 
-`lower_blue = np.array([80,50,50]) `
+``` python
+lower_blue = np.array([80,50,50]) 
+upper_blue = np.array([130,255,255])
+```
 
-`upper_blue = np.array([130,255,255])`
-
-lower_blue is the lower range of the blue color I want capture, upper_blue is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here we have a lower hue limit of 80 and upper hue limit of 130. So that loosely encompasses the entire range of blue colors. As with Saturation and Value, I derived above values by intuition and trial and error. It is worth noting that trial and error is the best way to find a desirable range for the color you want to capture. 
+lower_blue is the lower range of the blue color I want capture, upper_blue is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here I used a lower hue limit of 80 and upper hue limit of 130. So that loosely encompasses the entire range of blue colors. As with Saturation and Value, I derived above values by intuition, as well as trial and error. It is worth noting that trial and error is probably the best way to find a desirable range for the color you want to capture. 
 
 ### Step 3: Masking the image, finding contours
+
+At his point of the project. let's experiment with a single picture.
+
+<img src="https://user-images.githubusercontent.com/107218842/217353606-087d7b8d-4417-4237-9e29-d7299fcd1387.jpeg" width="500" height="300">
+
+I want to draw a contour box around the blue flower in the picture. Let's start with the steps just introduced above 
+
+``` python
+# read in image
+blu = cv2.imread('blu.jpeg', 1)
+# change color domain from BGR to HSV
+hsv = cv2.cvtColor(blu, cv2.COLOR_BGR2HSV)
+```
+I have named the picture of blue flower 'blu.jpeg'. And I have placed it in the same directory (folder) with my python (.py or .ipynb) file. `cv2.imread` reads in an image file into a BGR format. 
+
+Now I define my color ranges as the step above 
+
+``` python
+# define blue color
+lower_blue = np.array([110,50,50])
+upper_blue = np.array([130,255,255])
+```
+
+now lets filter out the image and keep the part we want
+
+``` python
+mask = cv.inRange(hsv, lower_blue, upper_blue)
+```
+
+`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It looks through the array src and keeps the values thats between lowerb and upperb, and sets all other entried in src to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
+
 
 
