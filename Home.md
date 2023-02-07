@@ -52,6 +52,38 @@ With your anaconda power prompt open and environment activated from last step, t
 
 ![image](https://user-images.githubusercontent.com/107218842/217174233-57d2d747-dcde-4c28-8b0f-0962310f30dd.png)
 
+A bunch of words should show up. You might see progress bars progressing as OpenCV is being downloaded. At one point you will be prompted:
+
+![image](https://user-images.githubusercontent.com/107218842/217174898-b2758fe7-72e4-4b8f-be3d-eb91280fd11d.png)
+
+Naturally, type 'y' to finish the process. Great! you are now ready to write some actual code.
+
+### Step2: Changing the color space of a frame and selecting a color to capture
+
+Before we jump into a video stream, let's begin by thinking about one frame in the video, or a picture. 
+
+The very first step in recognizing the mono-colored object is to transform the color space of the picture. You can do this by using the `cv.cvtColor` function in OpenCV (https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12)
+
+`hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)`
+
+What the line above does is it transform the picture stored in "picture" from RGB color space to HSV color space. Why do we this? 
+
+
+
+Here is a concise answer: OpenCV usually reads picture in a RGB format. The RGB format register color by breaking the color of every single pixel down into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color sapce. HSV stands for "Hue", "Saturation" and "Value". Here is quote from a quora forum (https://www.quora.com/Why-do-we-convert-RGB-to-HSV) that explains them better than I will ever be able to:
+
+"'Hue' represents the color, 'Saturation' represents the amount to which that respective color is mixed with white and 'Value' represents the amount to which that respective color is mixed with black (Gray level)."
+
+In the HSV space, different colors are represented by the "Hue" value, with "Saturation" and "Value" influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors, provided by a in depth article on color space transformation written by OpenCV themselves (https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
+
+* Orange  0-22
+* Yellow 22- 38
+* Green 38-75
+* Blue 75-130
+* Violet 130-160
+* Red 160-179
+
+
 
 
 
