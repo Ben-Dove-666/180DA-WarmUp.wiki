@@ -1,4 +1,4 @@
-Contour box for video WIKI
+# Contour box for video WIKI
 
 Have you ever seen a security footage like the one below?
 
@@ -8,7 +8,16 @@ Notice how the surveillance camera is able to recognize the human faces in the p
 
 Now I am not here to discuss the ethics of surveillance cameras being able to tell who you are. Rather, I am here to teach you how to apply a contour box outside a desired object in a streaming video.
 
-# What You will learn:
-## how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop
-## various functions and coding principles related to your project 
+## What You will learn:
+### how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop
 
+## What you need:
+* A working laptop with a webcam 
+* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:https://docs.anaconda.com/anaconda/install/index.html)
+
+
+### step 1: setting up the environment, installing OpenCV2
+
+Let's get right into it!
+
+Before we start the project, it is a good practice to create an virtual environment for the project. 
