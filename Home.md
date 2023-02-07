@@ -20,4 +20,6 @@ Now I am not here to discuss the ethics of surveillance cameras being able to te
 
 Let's get right into it!
 
-Before we start the project, it is a good practice to create an virtual environment for the project. 
+Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
+
+To create a new environment in anaconda, open up "Anaconda power shell prompt"
