@@ -28,15 +28,17 @@ To create a new environment in anaconda, open up "Anaconda power shell prompt" (
 
 ![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
 
-In the power shell prompt, type in `conda create --name YOURNAME`
+**In the power shell prompt**, type in `conda create --name YOURNAME`
 
 ![envcrea](https://user-images.githubusercontent.com/107218842/217171786-b8e177f8-edce-4af5-ba7b-1d47135cc52a.PNG)
 
 In the code above, I called my environment "testenv"
 
-Now that you have created an environment, activate it by typing `conda activate YOURNAME`
+**Now that you have created an environment, activate it** by typing `conda activate YOURNAME`
 
 ![envact](https://user-images.githubusercontent.com/107218842/217172030-c1c83b08-c038-4607-950b-cd53bf2064de.PNG)
 
 Notice how the (base) in front of the directory changed into (testenv). Now you are in the environment you have just created!
+
+### Now that You have created and activated your environment for the project, let's install the necessary packages for the project!
 
