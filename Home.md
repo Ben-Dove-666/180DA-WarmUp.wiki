@@ -124,5 +124,21 @@ mask = cv.inRange(hsv, lower_blue, upper_blue)
 
 `cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It looks through the array src and keeps the values thats between lowerb and upperb, and sets all other entried in src to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
 
+lets see what our mask looks like. We can graph things with OpenCV with the following syntax:
+
+``` python
+cv2.imshow('mask', mask)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+`cv2.imshow( winname, mat )` displays an image stored in mat in a new window with name winname. This function always assume BGR format. (https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563)
+
+`cv2.waitKey(0)` display the window infinitely until a key is pressed
+
+`cv2.destroyAllWindows()` then destroys the window.
+
+It is worth noting that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
+
 
 
