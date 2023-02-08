@@ -195,4 +195,19 @@ lets start by examining our contours object, which is a python list of all the c
 
 ![image](https://user-images.githubusercontent.com/107218842/217416581-34ecd819-a119-4ff8-84db-6f7065e2e120.png)
 
-Wow. The program found 13 different contours. 
+Wow. The program found 13 different contours. But which one is the right one?
+
+Let's begin by drawing all the contour boxes:
+
+``` python 
+for i in contours:
+    x,y,w,h = cv2.boundingRect(i)
+    blu_with_box = cv2.rectangle(blu,(x,y),(x+w,y+h),(255,255,0),5)
+
+cv2.imshow('box', blu_with_box)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+```
+
+![image](https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png)
