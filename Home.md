@@ -210,4 +210,46 @@ cv2.destroyAllWindows()
 
 ```
 
-![image](https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png)
+<img src="https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png" width="500" height="350">
+
+First lets take a look at the code. `cv2.boundingRect(arr)` generates the specs for the smallest rectangle that would encompass a set of points. Since an element in out contour list is just a list of points that connects the contour lines. This funciton would give us the rectangle that would box the contoured object within it. See the documentation for this function at: https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7
+
+`out = cv2.rectangle(img, pt1, pt2, color, thickness)` draws a rectangle on img at the specified dimension outlined by pt1 and pt2. pt1 and pt2 are both set of 2 points indicating the coordinate of the rectangle vertices. It is apprent that `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. So the points to the rectangle would be (x, y), (x+w, y+h). color specfifies the color of the lines of the rectangle. again it is inputted in a GBR format of [G, B, R]. thickness is a single value indicating the thickness of the line of the rectangle. see the documentation for the function at: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c 
+
+Ok. For this image we will probably want to select the contour with the largest area inside the contour. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])` This function simply returns the area inside a specfic contour item. Let's find the largest contour area:
+
+``` python
+contour_size = np.ones(len(contours))
+for i in range(len(contours)):
+    contour_size[i] = cv2.contourArea(contours[i])
+   
+max(contour_size)
+```
+
+In the above code, I initalized a list of ones with the same length as the contour list. Then I used a for loop to find the contour area of every contour and fill up the newly initialized list with these values. Then I use the max() function to find the contour with the largest area inside it. 
+
+OK. let's try drawing a box only around the selected contour:
+
+
+``` python
+for i in contours:
+    if cv2.contourArea(i) == max(contour_size):
+        x,y,w,h = cv2.boundingRect(i)
+        blu_with_box = cv2.rectangle(blu,(x,y),(x+w,y+h),(255,255,0),5)
+
+cv2.imshow('box', blu_with_box)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+Here is the output:
+
+<img src="https://user-images.githubusercontent.com/107218842/217455426-5137af09-750c-45cc-9ea5-4231331e73df.png" width="500" height="350">
+
+Great! We have successfully found out how to draw a box outside of a deisred mono-colored object in an image! The only thing left to do is to extend this technique to a streaming video. 
+
+### Final Step(Step 5): Appling everything to a video 
+
+
+
+
