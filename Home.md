@@ -122,9 +122,9 @@ now lets filter out the image and keep the part we want
 mask = cv.inRange(hsv, lower_blue, upper_blue)
 ```
 
-`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It looks through the array src and keeps the values thats between lowerb and upperb, and sets all other entried in src to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
+`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It searches through each index in the arrays of src. if at a certain index the values of src is between the lower and upper boundries (lowerb and upperb), the value at that index is pulled up to 255. All other entries in src are set to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
 
-lets see what our mask looks like. We can graph things with OpenCV with the following syntax:
+Let's see what our mask looks like. We can graph things with OpenCV with the following syntax:
 
 ``` python
 cv2.imshow('mask', mask)
@@ -141,7 +141,42 @@ cv2.destroyAllWindows()
 It is worth noting that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
 
 Here is the output image:
-<img src="https://user-images.githubusercontent.com/107218842/217359694-aeb00156-532e-461e-83ba-0f0f8ff77739.png" width="500" height="300">
 
-As you can see, the inrange function has 
+<img src="https://user-images.githubusercontent.com/107218842/217359694-aeb00156-532e-461e-83ba-0f0f8ff77739.png" width="500" height="350">
+
+As you can see, the `inrange` function has filtered image. The blue color in the original image that was between the defined upper and lower bound for blue color has become white. In GBR, 255 indicates maximum light, which would be white; and 0 indicates minimum light, which would be black. 
+
+We have now generated a binary mask. It is binary since every value in the mask can only have 1 of 2 values (0 or 255), making it binary. 
+
+With this binary image, we are ready to find the contours in the image. Use the functions below:
+
+``` python
+contours, hierarchy = cv2.findContours(image, mode, method)
+```
+
+`cv.findContours` searches for all the contours within an image. The first output contours is a Python list of all the contours in the image. Each individual contour is a Numpy array of (x, y) coordinates of boundary points of the object. The second output hierarchy has the same number of elements as the number of contours. It contains information about the next, previous, parent and child contours of every contour, and enables an examination of image topology. For our purposes hierarchy can be ignored. 
+
+The function takes in 3 inputs. image is the binary image you have just created. mode and method are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. If you would like to learn more about these inputs, visit the OpenCV documentation for this function: (https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08)
+
+so the code will look something like this:
+
+``` python
+contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
+```
+
+use the 'cv2.drawContours()` functions to draw the contours onto the picture:
+
+``` python
+blu_with_contour = cv2.drawContours(blu, contours, -1, [0,0,255], 2)
+cv2.imshow('contour', blu_with_contour)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+Here are the results:
+
+<img src="https://user-images.githubusercontent.com/107218842/217414142-3add9418-3d8c-4ba1-82bc-3ae652b991be.png" width="500" height="350">
+
+
+
 
