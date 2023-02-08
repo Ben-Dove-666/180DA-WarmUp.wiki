@@ -250,6 +250,89 @@ Great! We have successfully found out how to draw a box outside of a deisred mon
 
 ### Final Step(Step 5): Appling everything to a video 
 
+OK. Let's put everything we've learnt together!
 
+We start out code with an instruction to turn on the camera:
+
+```python
+cap = cv.VideoCapture(0)
+
+```
+
+this function turns on your webcam for recording 
+
+Then, start a while loop. We want to code to loop indefinitely until we shut it down. Put all the code in the while loop below:
+
+```python
+while(1):
+    # enter your codes for contouring and boxing 
+
+```
+
+The first line within the loop captures a frame from the camera:
+
+```python
+_, frame = cap.read()
+
+```
+
+The frame is the picture that is taken by your webcam. Now we can apply everything we have just learnt to this picture:
+
+
+step2:
+
+``` python
+    # Convert BGR to HSV
+    hsv = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
+    # define range of blue color in HSV
+    lower_blue = np.array([80,50,50])
+    upper_blue = np.array([130,255,255])
+```
+step3:
+
+``` python
+    # Threshold the HSV image to get only blue colors
+    mask = cv.inRange(hsv, lower_blue, upper_blue)
+    # Bitwise-AND mask and original image
+    res = cv.bitwise_and(frame,frame, mask= mask)
+    
+    # use median filter to filter out the camera noise 
+    mask_sm = cv.medianBlur(mask, 13)
+
+    # find contours 
+    contours, hierachy = cv.findContours(mask_sm,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
+ 
+    # draw all contours(for analysis)
+    cv.drawContours(frame, contours, -1, 255, 3)
+    
+```
+step4:
+
+``` python
+    #find largest contour area
+    contour_size = np.ones(len(contours))
+    for i in range(len(contours)):
+        contour_size[i] = cv.contourArea(contours[i])
+    
+    # graph the largest contour 
+    for i in contours:
+        if cv.contourArea(i) == max(contour_size):
+            x,y,w,h = cv.boundingRect(i)
+            cv.rectangle(frame,(x,y),(x+w,y+h),(0,0,255),2)
+            cv.rectangle(mask_sm,(x,y),(x+w,y+h),(0,0,255),2)
+            
+    # put the frame in the window 
+    cv.imshow('frame',frame)
+    cv.imshow('mask',mask_sm)
+    cv.imshow('res',res)
+
+```
+
+Do notice how I added in a median filter in step3. The median filter is commonly used in image processing to smooth out salt and pepper noise. Due to the quality of your webcam this step might be completely unnecessary. However, my webcam generated a lot of noise when I was working on this project and using a noise cancelling filter really helped prevent noise interfering with the object recognition task. 
+
+Here is a clip of the result:
+
+
+<video src='[your URL here](https://user-images.githubusercontent.com/107218842/217465337-28eff54a-dd5d-46f4-934b-62a8b8111def.mp4)' width=180/>
 
 
