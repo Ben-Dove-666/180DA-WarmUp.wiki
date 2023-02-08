@@ -177,6 +177,22 @@ Here are the results:
 
 <img src="https://user-images.githubusercontent.com/107218842/217414142-3add9418-3d8c-4ba1-82bc-3ae652b991be.png" width="500" height="350">
 
+First a quick explaination of 'cv2.drawContours()`:
 
+``` python
+img_with_contour = cv2.drawContours(img, contours, contourchoice, color, thickness)
+```
 
+img is the image you want to draw the contours onto, contours is the contour list you have generated. contourchoice let you choose which contours from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. color is a GBR array [G, B, R], and thickness is a integer value of the thickness of the contour line you want to draw. here is link to the documentation: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc
 
+It is worth noting that I drew the contours onto the original image despite acquiring the contour through a binary mask. Well the 2 images have same dimensions and the entire point of generating a binary mask is to make it easier to find the contours on the original image. 
+
+### Step4: choosing the right contour to draw a box around, and drawing the box
+
+Ok. so now we have found all the contours with in the image. Now we have to draw a box around the flower in the image.
+
+lets start by examining our contours object, which is a python list of all the contour coordinates.
+
+![image](https://user-images.githubusercontent.com/107218842/217416581-34ecd819-a119-4ff8-84db-6f7065e2e120.png)
+
+Wow. The program found 13 different contours. 
