@@ -415,4 +415,16 @@ cv.destroyAllWindows()
 
 
 References:
-https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html
+* https://opencv.org/about/
+* https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12
+* https://www.quora.com/Why-do-we-convert-RGB-to-HSV
+* https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html
+* https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981
+* https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563
+* https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08
+* https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc
+* https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7
+* https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c
+* https://code.likeagirl.io/finding-dominant-colour-on-an-image-b4e075f98097
+* https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html
+
