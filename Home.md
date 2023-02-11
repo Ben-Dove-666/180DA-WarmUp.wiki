@@ -1,12 +1,10 @@
 # Contour box for video WIKI
 
-Have you ever seen a security footage like the one below?
+**Have you ever seen a security footage like the one below?**
 
-<img src="https://www.zdnet.com/a/img/resize/be1554fb8d3abd941cbc81f5485b7690bbb32d13/2017/07/28/70f94cac-cb0d-4c55-845b-0261a2464bb9/nec.jpg?auto=webp&width=1280" width="500" height="300">
+<img src="https://www.zdnet.com/a/img/resize/be1554fb8d3abd941cbc81f5485b7690bbb32d13/2017/07/28/70f94cac-cb0d-4c55-845b-0261a2464bb9/nec.jpg?auto=webp&width=1280" width="700" height="400">
 
-Notice how the surveillance camera is able to recognize the human faces in the picture and draw a contour box outside each recognized face. In some cases, the camera is even able to label the face as a VIP or blacklisted. 
-
-Now I am not here to discuss the ethics of surveillance cameras being able to tell who you are. Rather, I am here to teach you how to apply a contour box outside a desired object in a streaming video.
+Notice how the surveillance camera is able to recognize the human faces in the picture and draw a contour box outside each recognized face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Now I am not here to discuss the ethics of surveillance cameras being able to tell who you are. Rather, I am here to teach you how to apply a contour box outside a desired object in a streaming video.
 
 ## What You will learn:
 ### how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop
@@ -14,7 +12,7 @@ Now I am not here to discuss the ethics of surveillance cameras being able to te
 ## What you need:
 * A working laptop with a webcam 
 * Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:(https://docs.anaconda.com/anaconda/install/index.html)
-* Disclaimer: the author has been a **lifelong windows user ** If who is reading this is currently operating with a MAC or linux, there might be little I can do for you. 
+* Disclaimer: the author has been a **lifelong windows user**. If you, the reader is currently operating on a MAC or linux, there might be little I can do for you. 
 
 ## Let's get right into it!
 
@@ -22,23 +20,23 @@ Now I am not here to discuss the ethics of surveillance cameras being able to te
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
-To create a new environment in anaconda, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar)
+To create a new environment in anaconda, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
 
 ![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
 
-**In the power shell prompt**, type in `conda create --name YOURNAME`
+**In the power shell prompt**, type in `conda create --name YOURNAME`.
 
 ![envcrea](https://user-images.githubusercontent.com/107218842/217171786-b8e177f8-edce-4af5-ba7b-1d47135cc52a.PNG)
 
-In the code above, I called my environment "testenv"
+In the code above, I called my environment "testenv".
 
-**Now that you have created an environment, activate it** by typing `conda activate YOURNAME`
+Now that you have created an environment, activate it** by typing `conda activate YOURNAME`
 
 ![envact](https://user-images.githubusercontent.com/107218842/217172030-c1c83b08-c038-4607-950b-cd53bf2064de.PNG)
 
 Notice how the (base) in front of the directory changed into (testenv). Now you are in the environment you have just created!
 
-### Now that You have created and activated your environment for the project, let's install the necessary packages for the project!
+Now that You have created and activated your environment for the project, let's install the necessary packages for the project!
 
 For this project, You will mainly need OpenCV. What is OpenCV? Here is a quote from their official website (https://opencv.org/about/):
 
@@ -46,7 +44,7 @@ For this project, You will mainly need OpenCV. What is OpenCV? Here is a quote f
 
 Cool. OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision. We will be using a few functions from it in this tutorial. Before we go into detail on that, let's first install it.
 
-With your anaconda power prompt open and environment activated from last step, type in `conda install -c menpo opencv`
+With your anaconda power prompt open and environment activated from last step, type in `conda install -c menpo opencv`.
 
 ![image](https://user-images.githubusercontent.com/107218842/217174233-57d2d747-dcde-4c28-8b0f-0962310f30dd.png)
 
@@ -66,11 +64,9 @@ The very first step in recognizing the mono-colored object is to transform the c
 hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)
 ```
 
-What the line above does is it transform the picture stored in "picture" from RGB color space to HSV color space. Why do we this? 
+What the line above does is it transform the picture stored in "picture" from GBR color space to HSV color space. Why do we this? 
 
-
-
-Here is a concise answer: OpenCV usually reads picture in a RGB format. The RGB format register color by breaking the color of every single pixel down into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color sapce. HSV stands for "Hue", "Saturation" and "Value". Here is quote from a quora forum (https://www.quora.com/Why-do-we-convert-RGB-to-HSV) that explains them better than I will ever be able to:
+Here is a concise answer: OpenCV usually reads picture in a GBR format. The GBR format register color by breaking the color of every single pixel down into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color space. HSV stands for "Hue", "Saturation" and "Value". Here is quote from a quora forum (https://www.quora.com/Why-do-we-convert-RGB-to-HSV) that explains the concept better than I will ever be able to:
 
 "'Hue' represents the color, 'Saturation' represents the amount to which that respective color is mixed with white and 'Value' represents the amount to which that respective color is mixed with black (Gray level)."
 
@@ -108,7 +104,7 @@ hsv = cv2.cvtColor(blu, cv2.COLOR_BGR2HSV)
 ```
 I have named the picture of blue flower 'blu.jpeg'. And I have placed it in the same directory (folder) with my python (.py or .ipynb) file. `cv2.imread` reads in an image file into a BGR format. 
 
-Now I define my color ranges as the step above 
+Now I define my color ranges as the step above:
 
 ``` python
 # define blue color
@@ -116,13 +112,13 @@ lower_blue = np.array([110,50,50])
 upper_blue = np.array([130,255,255])
 ```
 
-now lets filter out the image and keep the part we want
+now lets filter out the image and keep the part we want:
 
 ``` python
 mask = cv.inRange(hsv, lower_blue, upper_blue)
 ```
 
-`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It searches through each index in the arrays of src. if at a certain index the values of src is between the lower and upper boundries (lowerb and upperb), the value at that index is pulled up to 255. All other entries in src are set to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
+`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It searches through each index in the arrays of src. If at a certain index the values of src is between the lower and upper boundries (lowerb and upperb), the value at that index is pulled up to 255. All other entries in src are set to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
 
 Let's see what our mask looks like. We can graph things with OpenCV with the following syntax:
 
@@ -134,7 +130,7 @@ cv2.destroyAllWindows()
 
 `cv2.imshow( winname, mat )` displays an image stored in mat in a new window with name winname. This function always assume BGR format. (https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563)
 
-`cv2.waitKey(0)` display the window infinitely until a key is pressed
+`cv2.waitKey(0)` display the window infinitely until a key is pressed.
 
 `cv2.destroyAllWindows()` then destroys the window.
 
@@ -158,13 +154,13 @@ contours, hierarchy = cv2.findContours(image, mode, method)
 
 The function takes in 3 inputs. image is the binary image you have just created. mode and method are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. If you would like to learn more about these inputs, visit the OpenCV documentation for this function: (https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08)
 
-so the code will look something like this:
+So the code will look something like this:
 
 ``` python
 contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
 ```
 
-use the 'cv2.drawContours()` functions to draw the contours onto the picture:
+Use the 'cv2.drawContours()` functions to draw the contours onto the picture:
 
 ``` python
 blu_with_contour = cv2.drawContours(blu, contours, -1, [0,0,255], 2)
@@ -189,13 +185,13 @@ It is worth noting that I drew the contours onto the original image despite acqu
 
 ### Step4: choosing the right contour to draw a box around, and drawing the box
 
-Ok. so now we have found all the contours with in the image. Now we have to draw a box around the flower in the image.
+Ok, so we have found all the contours within the image. Now we have to draw a box around the flower in the image.
 
-lets start by examining our contours object, which is a python list of all the contour coordinates.
+let's start by examining our contours object, which is a python list of all the contour coordinates.
 
 ![image](https://user-images.githubusercontent.com/107218842/217416581-34ecd819-a119-4ff8-84db-6f7065e2e120.png)
 
-Wow. The program found 13 different contours. But which one is the right one?
+Wow. The program found 16 different contours. But which one is the right one?
 
 Let's begin by drawing all the contour boxes:
 
@@ -212,11 +208,11 @@ cv2.destroyAllWindows()
 
 <img src="https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png" width="500" height="350">
 
-First lets take a look at the code. `cv2.boundingRect(arr)` generates the specs for the smallest rectangle that would encompass a set of points. Since an element in out contour list is just a list of points that connects the contour lines. This funciton would give us the rectangle that would box the contoured object within it. See the documentation for this function at: https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7
+First let's take a look at the code. `cv2.boundingRect(arr)` generates the specs for the smallest rectangle that would encompass a set of points. Since an element in out contour list is just a list of points that connects the contour lines. This funciton would give us the rectangle that would box the contoured object within it. See the documentation for this function at: https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7
 
-`out = cv2.rectangle(img, pt1, pt2, color, thickness)` draws a rectangle on img at the specified dimension outlined by pt1 and pt2. pt1 and pt2 are both set of 2 points indicating the coordinate of the rectangle vertices. It is apprent that `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. So the points to the rectangle would be (x, y), (x+w, y+h). color specfifies the color of the lines of the rectangle. again it is inputted in a GBR format of [G, B, R]. thickness is a single value indicating the thickness of the line of the rectangle. see the documentation for the function at: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c 
+`out = cv2.rectangle(img, pt1, pt2, color, thickness)` draws a rectangle on img at the specified dimension outlined by pt1 and pt2. pt1 and pt2 are both set of 2 points indicating the coordinate of the rectangle vertices. It is apprent that `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. So the points to the rectangle would be (x, y), (x+w, y+h). Color specfifies the color of the lines of the rectangle. again it is inputted in a GBR format of [G, B, R]. Thickness is a single value indicating the thickness of the line of the rectangle. See the documentation for the function at: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c 
 
-Ok. For this image we will probably want to select the contour with the largest area inside the contour. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])` This function simply returns the area inside a specfic contour item. Let's find the largest contour area:
+Ok. For this image we will probably want to select the contour with the largest area inside the contour. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])`. This function simply returns the area inside a specific contour item. Let's find the largest contour area:
 
 ``` python
 contour_size = np.ones(len(contours))
@@ -226,7 +222,7 @@ for i in range(len(contours)):
 max(contour_size)
 ```
 
-In the above code, I initalized a list of ones with the same length as the contour list. Then I used a for loop to find the contour area of every contour and fill up the newly initialized list with these values. Then I use the max() function to find the contour with the largest area inside it. 
+In the above code, I initialized a list of ones with the same length as the contour list. Then I used a for loop to find the contour area of every contour and fill up the newly initialized list with these values. After that I used the max() function to find the contour with the largest area inside it. 
 
 OK. let's try drawing a box only around the selected contour:
 
@@ -259,7 +255,7 @@ cap = cv.VideoCapture(0)
 
 ```
 
-this function turns on your webcam for recording 
+This function turns on your webcam for recording.
 
 Then, start a while loop. We want to code to loop indefinitely until we shut it down. Put all the code in the while loop below:
 
@@ -416,3 +412,7 @@ writer.release()
 cv.destroyAllWindows()
 
 ```
+
+
+References:
+https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html
