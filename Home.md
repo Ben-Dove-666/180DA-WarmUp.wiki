@@ -1,18 +1,14 @@
 # Contour box for video WIKI
 
-**Have you ever seen a security footage like the one below?**
+**Have you ever seen security footage like the one below?**
 
 <img src="https://www.zdnet.com/a/img/resize/be1554fb8d3abd941cbc81f5485b7690bbb32d13/2017/07/28/70f94cac-cb0d-4c55-845b-0261a2464bb9/nec.jpg?auto=webp&width=1280" width="700" height="400">
 
-Notice how the surveillance camera is able to recognize the human faces in the picture and draw a contour box outside each recognized face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Now I am not here to discuss the ethics of surveillance cameras being able to tell who you are. Rather, I am here to teach you how to apply a contour box outside a desired object in a streaming video.
+Notice how the surveillance camera is able to recognize the human faces in the picture and draw a contour box outside each recognized face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Some may say that the camera is performing an object detection task, detecting the faces within the camera footage. Others may say that the camera is performing image segmentation, boxing the faces and separating them from the frame. Such tasks are typical objectives in modern machine learning research. They can be implemented in a range of applications, from teaching self-driving cars to recognize the road signs to helping healthcare workers detect tumors from 
 
-## What You will learn:
-### how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop
+Here I will walk you through 
 
-## What you need:
-* A working laptop with a webcam 
-* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:(https://docs.anaconda.com/anaconda/install/index.html)
-* Disclaimer: the author has been a **lifelong windows user**. If you, the reader is currently operating on a MAC or linux, there might be little I can do for you. 
+## In this tutorial, you will learn how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera. 
 
 ## Let's get right into it!
 
