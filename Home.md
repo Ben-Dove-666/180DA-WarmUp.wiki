@@ -142,19 +142,17 @@ Here is the output image:
 
 As you can see, the `inrange` function has filtered the original image. The pixels with HSV values that was between the defined upper and lower bounds has been given a new value of 255. In GBR, 255 indicates maximum light, which would be white. The rest of the pixels in the image has been given a new value of 0. 0 indicates minimum light, which would be black. We call this a binary mask since every value in the mask can only take on either of 2 values (0 or 255), making it binary. 
 
-
-
-With this binary image, we are ready to find the contours in the image. Use the functions below:
+The binary mask we have created makes it much easier for algorithms to detect contours with an image. **Find contours** with the functions below:
 
 ``` python
 contours, hierarchy = cv2.findContours(image, mode, method)
 ```
 
-`cv.findContours` searches for all the contours within an image. The first output contours is a Python list of all the contours in the image. Each individual contour is a Numpy array of (x, y) coordinates of boundary points of the object. The second output hierarchy has the same number of elements as the number of contours. It contains information about the next, previous, parent and child contours of every contour, and enables an examination of image topology. For our purposes hierarchy can be ignored. 
+[`cv.findContours`](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08) searches for all the contours within an image. The first output `contours` is a Python list of all the contours in the image. Each individual contour is a Numpy array of the (x, y) coordinates the form the boundary points of the contour. The second output `hierarchy` has the same number of elements as the number of contours. It contains information about the next, previous, parent and child contours of every contour, thereby enabling an examination of image topology. For our purposes `hierarchy` can be ignored. 
 
-The function takes in 3 inputs. image is the binary image you have just created. mode and method are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. If you would like to learn more about these inputs, visit the OpenCV documentation for this function: (https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08)
+The function takes in 3 inputs. `image` is the binary image you have just created. `mode` and `method` are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. Visit the OpenCV documentation for this function to learn more about these inputs. 
 
-So the code will look something like this:
+Here is what the code will look like:
 
 ``` python
 contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
