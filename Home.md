@@ -11,12 +11,12 @@ Image detection is an indispensable function of many modern technological innova
 **In this tutorial, you will learn how to detect and draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera.**
 
 ## Software and materials required 
-* working laptop with webcam
-* Anaconda installed (if you don't have anaconda installed, please visit their [official website](https://docs.anaconda.com/anaconda/install/index.html) for download instructions:
+* working laptop with webcam.
+* Anaconda installed (if you don't have anaconda installed, please visit their [official website](https://docs.anaconda.com/anaconda/install/index.html) for download instructions.
 
 ## Let's get right into it!
 
-### step 1: setting up the environment, installing OpenCV2
+### Step 1: Setting up the environment & Installing OpenCV2
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
@@ -30,11 +30,11 @@ In the power shell prompt, type in `conda create --name YOURNAME`.
 
 In the code above, I called my environment "testenv".
 
-You have now created an environment. Activate it by typing `conda activate YOURNAME`
+You have now created an environment. Activate it by typing `conda activate YOURNAME`.
 
 ![envact](https://user-images.githubusercontent.com/107218842/217172030-c1c83b08-c038-4607-950b-cd53bf2064de.PNG)
 
-Notice that the (base) in front of the directory changed into (testenv). You are now operating in the environment you have just created!
+Notice that the (base) in front of the directory changed into (testenv). You are now operating in the environment you have just created.
 
 **Let's install the necessary packages for the project!**
 
@@ -44,19 +44,19 @@ From their [official website](https://opencv.org/about/):
 
 "OpenCV (Open Source Computer Vision Library) is an open source computer vision and machine learning software library. OpenCV was built to provide a common infrastructure for computer vision applications and to accelerate the use of machine perception in the commercial products."
 
-OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision, a few of which will be used in this project. **let's first install it.**
+OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision, a few of which will be used in this project. **Let's first install it.**
 
 In the environment you have just created, type in `conda install -c menpo opencv`.
 
 ![image](https://user-images.githubusercontent.com/107218842/217174233-57d2d747-dcde-4c28-8b0f-0962310f30dd.png)
 
-You will see installation information. You can watch the progress bars as OpenCV is being downloaded. At one point you will be prompted:
+You will see the installation information. You can watch the progress bars as OpenCV is being downloaded. At one point you will be prompted:
 
 ![image](https://user-images.githubusercontent.com/107218842/217174898-b2758fe7-72e4-4b8f-be3d-eb91280fd11d.png)
 
 Naturally, type 'y' to finish the installation. 
 
-### Step2: Changing the color space of a frame and selecting a color to capture
+### Step 2: Changing the color space of a frame and selecting a color to capture
 
 Before we jump into a video stream, let's begin by thinking about one frame in the video, or a picture. 
 
@@ -66,11 +66,11 @@ The very first step in recognizing the mono-colored object is to **transform the
 hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)
 ```
 
-The line above transform the ```picture``` from GBR color space to HSV color space. We do this because OpenCV reads picture in GBR format. The GBR format registers colors by breaking down the color of every single pixel into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color space. HSV stands for "Hue", "Saturation" and "Value". Here is quote from [quora](https://www.quora.com/Why-do-we-convert-RGB-to-HSV):
+`cv.cvtColor()` transforms the `picture` from GBR color space to HSV color space. We do this because OpenCV reads picture in GBR format. The GBR format registers colors by breaking down the color of every single pixel into a combination of red, green and blue colors. However, this format does not facilitate the separation of a particular color very well. Color separation is more effectively performed in the HSV color space. HSV stands for "Hue", "Saturation" and "Value". Here is quote from [quora](https://www.quora.com/Why-do-we-convert-RGB-to-HSV):
 
 "'Hue' represents the color, 'Saturation' represents the amount to which that respective color is mixed with white and 'Value' represents the amount to which that respective color is mixed with black (Gray level)."
 
-In the HSV space, color is represented by the "Hue" value. "Saturation" and "Value" of a color are influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors: [_source_](https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
+In the HSV space, color is represented by the "Hue" value. "Saturation" and "Value" of a color are influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors [(_source_)](https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html): 
 
 * Orange  0-22
 * Yellow 22- 38
@@ -88,9 +88,9 @@ upper_blue = np.array([130,255,255])
 
 ```lower_blue``` is the lower range of the blue color I want capture, ```upper_blue``` is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here I used a lower hue limit of 80 and upper hue limit of 130. This numerical range should include most blue colors. As with Saturation and Value, I derived above values by intuition, as well as trial and error. Trial and error are probably the best way to find a desirable range for the color you want to capture. 
 
-### Step 3: Masking the image, finding contours
+### Step 3: Masking the image & Finding contours
 
-let's experiment with a single picture:
+Let's experiment with a single picture:
 
 <img src="https://user-images.githubusercontent.com/107218842/217353606-087d7b8d-4417-4237-9e29-d7299fcd1387.jpeg" width="500" height="300">
 
@@ -118,7 +118,7 @@ Let's **filter the image to include only our desired object**:
 mask = cv.inRange(hsv, lower_blue, upper_blue)
 ```
 
-[`cv.inrange(src, lowerb, upperb)`](https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981) takes in 3 arguments. It searches through each index in the arrays of `src`. If at a certain index the values of `src` is between the lower and upper boundries (`lowerb` and `upperb`), the value at that index is pulled up to 255. All other entries in `src` are set to 0. 
+[`cv.inrange(src, lowerb, upperb)`](https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981) accepts 3 arguments. It searches through each element in `src`. If the element has a value that is between the lower and upper boundaries (`lowerb` and `upperb`), the value of that element is pulled up to 255. All other entries in `src` are set to 0. 
 
 We should inspect our filtered image. We can **create graphs in OpenCV** with the following syntax:
 
@@ -134,13 +134,13 @@ cv2.destroyAllWindows()
 
 `cv2.destroyAllWindows()` then destroys the window.
 
-**It is worth noting** that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
+`cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
 
 Here is the output image:
 
 <img src="https://user-images.githubusercontent.com/107218842/217359694-aeb00156-532e-461e-83ba-0f0f8ff77739.png" width="500" height="350">
 
-As you can see, the `inrange` function has filtered the original image. The pixels with HSV values that was between the defined upper and lower bounds has been given a new value of 255. In GBR, 255 indicates maximum light, which would be white. The rest of the pixels in the image has been given a new value of 0. 0 indicates minimum light, which would be black. We call this a binary mask since every value in the mask can only take on either of 2 values (0 or 255), making it binary. 
+As you can see, the `inrange()` function has filtered the original image. The pixels with HSV values that was between the defined upper and lower bounds has been given a new value of 255. In GBR, 255 indicates maximum light, which would be white. The rest of the pixels in the image has been given a new value of 0. 0 indicates minimum light, which would be black. We call this image a binary mask since every value in the mask can only take on either of 2 values (0 or 255), making it binary. 
 
 The binary mask we have created makes it much easier for algorithms to detect contours with an image. **Find contours** with the functions below:
 
@@ -148,9 +148,9 @@ The binary mask we have created makes it much easier for algorithms to detect co
 contours, hierarchy = cv2.findContours(image, mode, method)
 ```
 
-[`cv.findContours`](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08) searches for all the contours within an image. The first output `contours` is a Python list of all the contours in the image. Each individual contour is a Numpy array of the (x, y) coordinates the form the boundary points of the contour. The second output `hierarchy` has the same number of elements as the number of contours. It contains information about the next, previous, parent and child contours of every contour, thereby enabling an examination of image topology. For our purposes `hierarchy` can be ignored. 
+[`cv.findContours`](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gae4156f04053c44f886e387cff0ef6e08) searches for all the contours within an image. The first output `contours` is a Python list of all contours found in the image. Each individual contour is a Numpy array of the (x, y) coordinates that forms the boundary points of the contour. The second output `hierarchy` contains information about the next, previous, parent and child contours of every contour, thereby enabling an examination of image topology. For our purposes `hierarchy` can be ignored. 
 
-The function takes in 3 inputs. `image` is the binary image you have just created. `mode` and `method` are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. Visit the OpenCV documentation for this function to learn more about these inputs. 
+The function takes in 3 inputs. `image` is the binary mask you have just created. `mode` and `method` are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. Visit the OpenCV documentation for this function to learn more about these inputs. 
 
 I will now use the `cv2.findContours` on the binary mask we have created:
 
@@ -158,13 +158,13 @@ I will now use the `cv2.findContours` on the binary mask we have created:
 contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
 ```
 
-We can use the ['cv2.drawContours()`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc) function to draw the calculated contours lines onto a picture:
+We can use the [`cv2.drawContours()`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc) function to draw the calculated contours lines onto a picture:
 
 ``` python
 img_with_contour = cv2.drawContours(img, contours, contourchoice, color, thickness)
 ```
 
-For the inputs to the function, `img` is the image you want to draw the contours onto, `contours` is the contour list you have generated. `contourchoice` let you choose which contour from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. `color` is a GBR array [G, B, R] of the contour lines you will be drawing, and `thickness` is an integer value of the thickness of the contour lines. 
+For the inputs to the function, `img` is the image you want to draw the contours onto, `contours` is the contour list you have generated. `contourchoice` lets you choose which contour from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. `color` is a GBR array [G, B, R] of the contour lines you will be drawing, and `thickness` is an integer value of the thickness of the contour lines. 
 
 ``` python
 blu_with_contour = cv2.drawContours(blu, contours, -1, [0,0,255], 2)
@@ -183,7 +183,7 @@ I drew the contours onto the original image despite acquiring the contour throug
 
 We have found all the contours within the image. Now we have to draw a box around the flower in the image.
 
-Our `contours` object is a python list of all the contour coordinates.
+Recall that our `contours` object is a python list of all the contour lines.
 
 ![image](https://user-images.githubusercontent.com/107218842/217416581-34ecd819-a119-4ff8-84db-6f7065e2e120.png)
 
@@ -204,7 +204,7 @@ cv2.destroyAllWindows()
 
 <img src="https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png" width="500" height="350">
 
-[`cv2.boundingRect(arr)`](https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7) generates the dimensions for the smallest rectangle that would encompass a set of points. Since an element in the contour list is just a list of points that connects the contour lines. This function would give us the rectangle that would encompass the contoured object.
+[`cv2.boundingRect(arr)`](https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7) generates the dimensions for the smallest rectangle that would encompass a set of points `arr`. Since an element in the contour list is just a list of points that connects the contour lines. This function would give us the rectangle that would encompass a contoured object.
 
 [`out = cv2.rectangle(img, pt1, pt2, color, thickness)`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c ) draws a rectangle on `img` at the specified dimension outlined by `pt1` and `pt2`. `pt1` and `pt2` are both set of 2 points indicating the coordinate of the rectangle vertices. `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. Therefore the vertices of the box would be located at `(x, y)`, `(x+w, y+h)`. `Color` specifies the color of the lines of the box. Again, it assumes a GBR format of [G, B, R]. `Thickness` is a single integer value indicating the thickness of the line of the rectangle. 
 
@@ -250,9 +250,9 @@ cap = cv.VideoCapture(0)
 
 ```
 
-This function turns on your webcam for recording.
+`cv.VideoCapture(0)` turns on your webcam for recording.
 
-Then, in a while loop. We want to loop indefinitely until we shut it down. Put all the code in the while loop below:
+Then, create a while loop. We want to loop indefinitely until we shut down the program.
 
 ```python
 while(1):
@@ -267,7 +267,7 @@ _, frame = cap.read()
 
 ```
 
-The frame is the picture that is taken by your webcam. Now we can apply every step we did above to the captured frame:
+`frame` is the picture that is taken by your webcam. Now we can apply every step we did above to the captured frame:
 
 
 step2:
@@ -329,9 +329,21 @@ https://user-images.githubusercontent.com/107218842/217465337-28eff54a-dd5d-46f4
 
 As you can see in the video. The `findContour()` function still picked up noises from the lighting condition of the room as well as the camera. However, choosing the largest contour area allowed us to still track the blue card in my hand. 
 
-Thank you for reading this tutorial. I hope you have learned something useful. 
+### Conclusions
 
-Here is the entire code:
+Congratulations! You have just built a basic machine vision program with capabilities of object detection and image segmentation. Hopefully it wasn't too hard for you to follow along. 
+
+Think briefly about the program. What are its drawbacks? Did it successfully detect the color you wanted to trace? Were there any difficulties you encountered that weren't covered in this tutorial?
+
+An apparent flaw of the program is that it can only detect a mono-colored object whose color is different from its background. The program may fail if you were to use it to trace a blue ball against a fish tank. How can we improve this? How can we design the program such that an object can be detected under any conditions? 
+
+Well, that is a question many brilliant researchers are working tirelessly to solve. The modern solution to machine vision often incorporate deep learning neural networks trained on millions of images to be able to categorize and detect objects within an image. But even machine learning is no more than mathematics. Can our camera truly "see"? Does it really know the difference between a cat and a dog? 
+
+Perhaps one day it will. Perhaps you will create the first sentient camera, and this tutorial perhaps inspired you to embark on such an insurmountable journey. 
+
+Thank you for reading. I hope you have learned something useful. 
+
+### Here is the entire code:
 
 ``` python
 #code sources:
