@@ -177,24 +177,19 @@ Here are the results:
 
 <img src="https://user-images.githubusercontent.com/107218842/217414142-3add9418-3d8c-4ba1-82bc-3ae652b991be.png" width="500" height="350">
 
-
-
-
-
-
-It is worth noting that I drew the contours onto the original image despite acquiring the contour through a binary mask. Well the 2 images have same dimensions and the entire point of generating a binary mask is to make it easier to find the contours on the original image. 
+I drew the contours onto the original image despite acquiring the contour through a binary mask, since the point of generating a binary mask is to make it easier to find the contours on the original image. 
 
 ### Step4: choosing the right contour to draw a box around, and drawing the box
 
-Ok, so we have found all the contours within the image. Now we have to draw a box around the flower in the image.
+We have found all the contours within the image. Now we have to draw a box around the flower in the image.
 
-let's start by examining our contours object, which is a python list of all the contour coordinates.
+Our `contours` object is a python list of all the contour coordinates.
 
 ![image](https://user-images.githubusercontent.com/107218842/217416581-34ecd819-a119-4ff8-84db-6f7065e2e120.png)
 
-Wow. The program found 16 different contours. But which one is the right one?
+The program has found 16 different contours. But which one is the right one?
 
-Let's begin by drawing all the contour boxes:
+We can find out by first drawing all the contour boxes:
 
 ``` python 
 for i in contours:
@@ -209,11 +204,11 @@ cv2.destroyAllWindows()
 
 <img src="https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png" width="500" height="350">
 
-First let's take a look at the code. `cv2.boundingRect(arr)` generates the specs for the smallest rectangle that would encompass a set of points. Since an element in out contour list is just a list of points that connects the contour lines. This funciton would give us the rectangle that would box the contoured object within it. See the documentation for this function at: https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7
+[`cv2.boundingRect(arr)`](https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7) generates the dimensions for the smallest rectangle that would encompass a set of points. Since an element in the contour list is just a list of points that connects the contour lines. This function would give us the rectangle that would encompass the contoured object.
 
-`out = cv2.rectangle(img, pt1, pt2, color, thickness)` draws a rectangle on img at the specified dimension outlined by pt1 and pt2. pt1 and pt2 are both set of 2 points indicating the coordinate of the rectangle vertices. It is apprent that `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. So the points to the rectangle would be (x, y), (x+w, y+h). Color specfifies the color of the lines of the rectangle. again it is inputted in a GBR format of [G, B, R]. Thickness is a single value indicating the thickness of the line of the rectangle. See the documentation for the function at: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c 
+[`out = cv2.rectangle(img, pt1, pt2, color, thickness)`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c ) draws a rectangle on `img` at the specified dimension outlined by `pt1` and `pt2`. `pt1` and `pt2` are both set of 2 points indicating the coordinate of the rectangle vertices. `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. Therefore the vertices of the box would be located at `(x, y)`, `(x+w, y+h)`. `Color` specifies the color of the lines of the box. Again, it assumes a GBR format of [G, B, R]. `Thickness` is a single integer value indicating the thickness of the line of the rectangle. 
 
-Ok. For this image we will probably want to select the contour with the largest area inside the contour. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])`. This function simply returns the area inside a specific contour item. Let's find the largest contour area:
+For this image, we want to select the contour with the largest area inside. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])`. This function returns the area inside a specific contour item `contours[i]`. Let's find the largest contour area:
 
 ``` python
 contour_size = np.ones(len(contours))
@@ -223,10 +218,9 @@ for i in range(len(contours)):
 max(contour_size)
 ```
 
-In the above code, I initialized a list of ones with the same length as the contour list. Then I used a for loop to find the contour area of every contour and fill up the newly initialized list with these values. After that I used the max() function to find the contour with the largest area inside it. 
+I initialized a list of ones with the same length as the contour list. Then I used a for loop to find the contour area of every contour and fill up the newly initialized list with these values. After that I used the `max()` function to find the contour with the largest area inside it. 
 
-OK. let's try drawing a box only around the selected contour:
-
+Let's try drawing a box only around the selected contour with the largest area:
 
 ``` python
 for i in contours:
@@ -243,7 +237,7 @@ Here is the output:
 
 <img src="https://user-images.githubusercontent.com/107218842/217455426-5137af09-750c-45cc-9ea5-4231331e73df.png" width="500" height="350">
 
-Great! We have successfully found out how to draw a box outside of a deisred mono-colored object in an image! The only thing left to do is to extend this technique to a streaming video. 
+Great! We have successfully found out how to draw a box outside of a desired mono-colored object in an image! The only thing left to do is to extend this technique to a streaming video. 
 
 ### Final Step(Step 5): Appling everything to a video 
 
