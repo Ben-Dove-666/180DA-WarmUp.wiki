@@ -337,9 +337,9 @@ Think briefly about the program. What are its drawbacks? Did it successfully det
 
 An apparent flaw of the program is that it can only detect a mono-colored object whose color is different from its background. The program may fail if you were to use it to trace a blue ball against a fish tank. How can we improve this? How can we design the program such that an object can be detected under any conditions? 
 
-Well, that is a question many brilliant researchers are working tirelessly to solve. The modern solution to machine vision often incorporate deep learning neural networks trained on millions of images to be able to categorize and detect objects within an image. But even machine learning is no more than mathematics. Can our camera truly "see"? Does it really know the difference between a cat and a dog? 
+Well, that is a question many brilliant researchers are working tirelessly to solve. The modern solution to machine vision often incorporates deep learning neural networks trained on millions of images to be able to detect and categorize objects within an image. But even machine learning is no more than mathematics. Can our camera truly "see"? Does it really know the difference between a cat and a dog? 
 
-Perhaps one day it will. Perhaps you will create the first sentient camera, and this tutorial perhaps inspired you to embark on such an insurmountable journey. 
+Perhaps one day it will. Perhaps you will create the first sentient camera, Perhaps this tutorial inspired you to embark on such an insurmountable journey. 
 
 Thank you for reading. I hope you have learned something useful. 
 
