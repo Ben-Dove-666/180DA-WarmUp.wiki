@@ -4,11 +4,15 @@
 
 <img src="https://www.zdnet.com/a/img/resize/be1554fb8d3abd941cbc81f5485b7690bbb32d13/2017/07/28/70f94cac-cb0d-4c55-845b-0261a2464bb9/nec.jpg?auto=webp&width=1280" width="700" height="400">
 
-Notice how the surveillance camera is able to recognize the human faces in the picture and draw a contour box outside each recognized face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Some may say that the camera is performing an object detection task, detecting the faces within the camera footage. Others may say that the camera is performing image segmentation, boxing the faces and separating them from the frame. Such tasks are typical objectives in modern machine learning research. They can be implemented in a range of applications, from teaching self-driving cars to recognize the road signs to helping healthcare workers detect tumors from 
+Notice how the surveillance camera can recognize the human faces in the picture and draw a contour box outside each detected face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Here, the surveillance system is performing an object detection and image segmentation task. It is detecting the faces within the camera footage, boxing the detected faces, and isolating them from the frame. Such tasks are typical objectives in modern machine vision research. Researchers race toward building the most efficient and capable machine vision algorithm. Deep learning models from companies such as Microsoft and Google have already surpassed human-level performance, trained and tested on large datasets such as ImageNet. 
 
-Here I will walk you through 
+Image detection is an indispensable function of many modern technological innovations. It can teach self-driving cars to recognize road signs or help healthcare workers detect tumors from CT scans. Furthermore, machine vision technology can be integrated into modern IOT systems, creating new possibilities in data collection, process automation, robotics, and many other fields. 
 
-## In this tutorial, you will learn how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera. 
+In this tutorial, you will learn how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera. 
+
+## Software and materials required 
+* working laptop with webcam
+* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:(https://docs.anaconda.com/anaconda/install/index.html)
 
 ## Let's get right into it!
 
