@@ -8,7 +8,7 @@ Notice how the surveillance camera can recognize the human faces in the picture 
 
 Image detection is an indispensable function of many modern technological innovations. It can teach self-driving cars to recognize road signs or help healthcare workers detect tumors from CT scans. Furthermore, machine vision technology can be integrated into modern IOT systems, creating new possibilities in data collection, process automation, robotics, and many other fields. 
 
-In this tutorial, you will learn how to draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera. 
+**In this tutorial, you will learn how to detect and draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera.**
 
 ## Software and materials required 
 * working laptop with webcam
