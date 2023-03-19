@@ -6,7 +6,7 @@
 
 Notice how the surveillance camera can recognize the human faces in the picture and draw a contour box outside each detected face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Here, the surveillance system is performing an object detection and image segmentation task. It is detecting the faces within the camera footage, boxing the detected faces, and isolating them from the frame. Such tasks are typical objectives in modern machine vision research. Researchers race toward building the most efficient and capable machine vision algorithm. Deep learning models from companies such as Microsoft and Google have already surpassed human-level performance, trained and tested on large datasets such as ImageNet. 
 
-Image detection is an indispensable function of many modern technological innovations. It can teach self-driving cars to recognize road signs or help healthcare workers detect tumors from CT scans. Furthermore, machine vision technology can be integrated into modern IOT systems, creating new possibilities in data collection, process automation, robotics, and many other fields. 
+Image detection is an indispensable function of many modern technological innovations. It can teach self-driving cars to discern between road signs or help healthcare workers detect tumors from CT scans. Furthermore, machine vision technology can be integrated into modern IOT systems, creating new possibilities in data collection, process automation, robotics, and many other fields. 
 
 **In this tutorial, you will learn how to detect and draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera.**
 
