@@ -4,7 +4,7 @@
 
 <img src="https://www.zdnet.com/a/img/resize/be1554fb8d3abd941cbc81f5485b7690bbb32d13/2017/07/28/70f94cac-cb0d-4c55-845b-0261a2464bb9/nec.jpg?auto=webp&width=1280" width="700" height="400">
 
-Notice how the surveillance camera can recognize the human faces in the picture and draw a contour box outside each detected face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Here, the surveillance system is performing an object detection and image segmentation task. It is detecting the faces within the camera footage, boxing the detected faces, and isolating them from the frame. Such tasks are typical objectives in modern machine vision research. Researchers race toward building the most efficient and capable machine vision algorithm. Deep learning models from companies such as Microsoft and Google have already surpassed human-level performance, trained and tested on large datasets such as ImageNet. 
+Notice how the surveillance camera can recognize the human faces in the picture and draw a contour box outside each detected face. In some cases, the camera is even able to label the face as a VIP or blacklisted. Here, the surveillance system is performing an object detection and image segmentation task. It is detecting the faces within the camera footage, boxing the detected faces, and isolating them from the frame. Such tasks are typical objectives in modern machine vision research. Researchers race toward building the most efficient and capable machine vision algorithm. Deep learning models from companies such as [Microsoft](https://arxiv.org/pdf/1502.01852v1.pdf) and Google have already surpassed human-level performance, trained and tested on large datasets such as ImageNet. 
 
 Image detection is an indispensable function of many modern technological innovations. It can teach self-driving cars to discern between road signs or help healthcare workers detect tumors from CT scans. Furthermore, machine vision technology can be integrated into modern IOT systems, creating new possibilities in data collection, process automation, robotics, and many other fields. 
 
@@ -12,7 +12,7 @@ Image detection is an indispensable function of many modern technological innova
 
 ## Software and materials required 
 * working laptop with webcam
-* Anaconda installed (if you don't have anaconda installed, please visit their official website for download instructions:(https://docs.anaconda.com/anaconda/install/index.html)
+* Anaconda installed (if you don't have anaconda installed, please visit their [official website](https://docs.anaconda.com/anaconda/install/index.html) for download instructions:
 
 ## Let's get right into it!
 
@@ -20,7 +20,7 @@ Image detection is an indispensable function of many modern technological innova
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
-**To create a new environment in anaconda**, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
+**To create a new environment in Anaconda**, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
 
 ![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
 
@@ -40,7 +40,7 @@ Notice that the (base) in front of the directory changed into (testenv). You are
 
 For this project, You will need OpenCV. What is OpenCV? 
 
-from their official website (https://opencv.org/about/):
+From their [official website](https://opencv.org/about/):
 
 "OpenCV (Open Source Computer Vision Library) is an open source computer vision and machine learning software library. OpenCV was built to provide a common infrastructure for computer vision applications and to accelerate the use of machine perception in the commercial products."
 
@@ -60,19 +60,17 @@ Naturally, type 'y' to finish the installation.
 
 Before we jump into a video stream, let's begin by thinking about one frame in the video, or a picture. 
 
-The very first step in recognizing the mono-colored object is to transform the color space of the picture. You can do this by using the `cv.cvtColor` function in OpenCV (https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12)
+The very first step in recognizing the mono-colored object is to transform the color space of the picture. You can do this by using the [`cv.cvtColor`](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12) function in OpenCV.
 
 ``` python
 hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)
 ```
 
-What the line above does is it transform the picture stored in "picture" from GBR color space to HSV color space. Why do we this? 
-
-Here is a concise answer: OpenCV usually reads picture in a GBR format. The GBR format register color by breaking the color of every single pixel down into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color space. HSV stands for "Hue", "Saturation" and "Value". Here is quote from a quora forum (https://www.quora.com/Why-do-we-convert-RGB-to-HSV) that explains the concept better than I will ever be able to:
+The line above transform the ```picture``` from GBR color space to HSV color space. We do this because OpenCV reads picture in GBR format. The GBR format registers colors by breaking down the color of every single pixel into a combination of red, green and blue colors. However, this format does not facilitate the recognition and separation of a particular color very well. Such an operation is better performed in the HSV color space. HSV stands for "Hue", "Saturation" and "Value". Here is quote from [quora](https://www.quora.com/Why-do-we-convert-RGB-to-HSV):
 
 "'Hue' represents the color, 'Saturation' represents the amount to which that respective color is mixed with white and 'Value' represents the amount to which that respective color is mixed with black (Gray level)."
 
-In the HSV space, color is represented by the "Hue" value. "Saturation" and "Value" of a color are influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors, provided by a in depth article on color space transformation published by OpenCV (https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
+In the HSV space, color is represented by the "Hue" value. "Saturation" and "Value" of a color are influenced by the lighting conditions and reflecting properties of the objects in the picture. Below is a list of useful "Hue" ranges for typical colors: [_source_](https://www.opencv-srf.com/2010/09/object-detection-using-color-seperation.html)
 
 * Orange  0-22
 * Yellow 22- 38
@@ -429,4 +427,5 @@ References:
 * https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c
 * https://code.likeagirl.io/finding-dominant-colour-on-an-image-b4e075f98097
 * https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html
+* https://arxiv.org/pdf/1502.01852v1.pdf
 
