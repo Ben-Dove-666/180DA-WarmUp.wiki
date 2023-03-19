@@ -60,7 +60,7 @@ Naturally, type 'y' to finish the installation.
 
 Before we jump into a video stream, let's begin by thinking about one frame in the video, or a picture. 
 
-The very first step in recognizing the mono-colored object is to transform the color space of the picture. You can do this by using the [`cv.cvtColor`](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12) function in OpenCV.
+The very first step in recognizing the mono-colored object is to **transform the color space of the picture**. You can do this by using the [`cv.cvtColor`](https://docs.opencv.org/3.4/d8/d01/group__imgproc__color__conversions.html#gga4e0972be5de079fed4e3a10e24ef5ef0aa4a7f0ecf2e94150699e48c79139ee12) function in OpenCV.
 
 ``` python
 hsv_picture = cv.cvtColor(picture, cv.COLOR_BGR2HSV)
@@ -79,22 +79,22 @@ In the HSV space, color is represented by the "Hue" value. "Saturation" and "Val
 * Violet 130-160
 * Red 160-179
 
-Ok. let's define a range of HSV values that our desired object will fall between:
+Let's **define a range of HSV values** that will include the color of the object we desire to detect:
 
 ``` python
 lower_blue = np.array([80,50,50]) 
 upper_blue = np.array([130,255,255])
 ```
 
-lower_blue is the lower range of the blue color I want capture, upper_blue is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here I used a lower hue limit of 80 and upper hue limit of 130. So that loosely encompasses the entire range of blue colors. As with Saturation and Value, I derived above values by intuition, as well as trial and error. It is worth noting that trial and error is probably the best way to find a desirable range for the color you want to capture. 
+```lower_blue``` is the lower range of the blue color I want capture, ```upper_blue``` is the upper limit to the blue color I want to capture. The values are listed in the order of Hue, Saturation and Value. Using the table above, the Hue value for blue lies somewhere between 75 and 130. Here I used a lower hue limit of 80 and upper hue limit of 130. This numerical range should include most blue colors. As with Saturation and Value, I derived above values by intuition, as well as trial and error. Trial and error are probably the best way to find a desirable range for the color you want to capture. 
 
 ### Step 3: Masking the image, finding contours
 
-At his point of the project. let's experiment with a single picture.
+let's experiment with a single picture:
 
 <img src="https://user-images.githubusercontent.com/107218842/217353606-087d7b8d-4417-4237-9e29-d7299fcd1387.jpeg" width="500" height="300">
 
-I want to draw a contour box around the blue flower in the picture. Let's start with the steps just introduced above 
+I want to draw a contour box around the blue flower in the picture. Let's begin with what we have learned so far: 
 
 ``` python
 # read in image
@@ -102,9 +102,9 @@ blu = cv2.imread('blu.jpeg', 1)
 # change color domain from BGR to HSV
 hsv = cv2.cvtColor(blu, cv2.COLOR_BGR2HSV)
 ```
-I have named the picture of blue flower 'blu.jpeg'. And I have placed it in the same directory (folder) with my python (.py or .ipynb) file. `cv2.imread` reads in an image file into a BGR format. 
+I have named the picture of blue flower ` 'blu.jpeg' `. This picture should be placed in the same directory (folder) with your python (.py or .ipynb) file. `cv2.imread` reads in an image file into a BGR format, therefore in the second line I am converting it into HSV space. 
 
-Now I define my color ranges as the step above:
+I define my color range as:
 
 ``` python
 # define blue color
@@ -112,15 +112,15 @@ lower_blue = np.array([110,50,50])
 upper_blue = np.array([130,255,255])
 ```
 
-now lets filter out the image and keep the part we want:
+Let's **filter the image to include only our desired object**:
 
 ``` python
 mask = cv.inRange(hsv, lower_blue, upper_blue)
 ```
 
-`cv.inrange(src, lowerb, upperb)` takes in 3 arguments. It searches through each index in the arrays of src. If at a certain index the values of src is between the lower and upper boundries (lowerb and upperb), the value at that index is pulled up to 255. All other entries in src are set to 0. (https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981)
+[`cv.inrange(src, lowerb, upperb)`](https://docs.opencv.org/3.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981) takes in 3 arguments. It searches through each index in the arrays of `src`. If at a certain index the values of `src` is between the lower and upper boundries (`lowerb` and `upperb`), the value at that index is pulled up to 255. All other entries in `src` are set to 0. 
 
-Let's see what our mask looks like. We can graph things with OpenCV with the following syntax:
+We should inspect our filtered image. We can **create graphs in OpenCV** with the following syntax:
 
 ``` python
 cv2.imshow('mask', mask)
@@ -128,21 +128,21 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-`cv2.imshow( winname, mat )` displays an image stored in mat in a new window with name winname. This function always assume BGR format. (https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563)
+[`cv2.imshow( winname, mat )`](https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563) displays an image stored in `mat` in a new window with name `winname`. This function always assumes BGR format. 
 
-`cv2.waitKey(0)` display the window infinitely until a key is pressed.
+`cv2.waitKey(0)` displays the window infinitely until a key is pressed.
 
 `cv2.destroyAllWindows()` then destroys the window.
 
-It is worth noting that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
+**It is worth noting** that `cv2.waitkey()` and `cv2.destroyAllWindows()` should always accompany `cv2.imshow()`. Otherwise you will get some trouble with the display window and python might stop responding. 
 
 Here is the output image:
 
 <img src="https://user-images.githubusercontent.com/107218842/217359694-aeb00156-532e-461e-83ba-0f0f8ff77739.png" width="500" height="350">
 
-As you can see, the `inrange` function has filtered image. The blue color in the original image that was between the defined upper and lower bound for blue color has become white. In GBR, 255 indicates maximum light, which would be white; and 0 indicates minimum light, which would be black. 
+As you can see, the `inrange` function has filtered the original image. The pixels with HSV values that was between the defined upper and lower bounds has been given a new value of 255. In GBR, 255 indicates maximum light, which would be white. The rest of the pixels in the image has been given a new value of 0. 0 indicates minimum light, which would be black. We call this a binary mask since every value in the mask can only take on either of 2 values (0 or 255), making it binary. 
 
-We have now generated a binary mask. It is binary since every value in the mask can only have 1 of 2 values (0 or 255), making it binary. 
+
 
 With this binary image, we are ready to find the contours in the image. Use the functions below:
 
