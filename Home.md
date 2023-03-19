@@ -20,39 +20,41 @@ Image detection is an indispensable function of many modern technological innova
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
-To create a new environment in anaconda, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
+**To create a new environment in anaconda**, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
 
 ![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
 
-**In the power shell prompt**, type in `conda create --name YOURNAME`.
+In the power shell prompt, type in `conda create --name YOURNAME`.
 
 ![envcrea](https://user-images.githubusercontent.com/107218842/217171786-b8e177f8-edce-4af5-ba7b-1d47135cc52a.PNG)
 
 In the code above, I called my environment "testenv".
 
-Now that you have created an environment, activate it** by typing `conda activate YOURNAME`
+You have now created an environment. Activate it by typing `conda activate YOURNAME`
 
 ![envact](https://user-images.githubusercontent.com/107218842/217172030-c1c83b08-c038-4607-950b-cd53bf2064de.PNG)
 
-Notice how the (base) in front of the directory changed into (testenv). Now you are in the environment you have just created!
+Notice that the (base) in front of the directory changed into (testenv). You are now operating in the environment you have just created!
 
-Now that You have created and activated your environment for the project, let's install the necessary packages for the project!
+**Let's install the necessary packages for the project!**
 
-For this project, You will mainly need OpenCV. What is OpenCV? Here is a quote from their official website (https://opencv.org/about/):
+For this project, You will need OpenCV. What is OpenCV? 
+
+from their official website (https://opencv.org/about/):
 
 "OpenCV (Open Source Computer Vision Library) is an open source computer vision and machine learning software library. OpenCV was built to provide a common infrastructure for computer vision applications and to accelerate the use of machine perception in the commercial products."
 
-Cool. OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision. We will be using a few functions from it in this tutorial. Before we go into detail on that, let's first install it.
+OpenCV is an open-source library with a repertory of useful functions and filters for image processing and machine vision, a few of which will be used in this project. **let's first install it.**
 
-With your anaconda power prompt open and environment activated from last step, type in `conda install -c menpo opencv`.
+In the environment you have just created, type in `conda install -c menpo opencv`.
 
 ![image](https://user-images.githubusercontent.com/107218842/217174233-57d2d747-dcde-4c28-8b0f-0962310f30dd.png)
 
-A bunch of words should show up. You might see progress bars progressing as OpenCV is being downloaded. At one point you will be prompted:
+You will see installation information. You can watch the progress bars as OpenCV is being downloaded. At one point you will be prompted:
 
 ![image](https://user-images.githubusercontent.com/107218842/217174898-b2758fe7-72e4-4b8f-be3d-eb91280fd11d.png)
 
-Naturally, type 'y' to finish the process. Great! you are now ready to write some actual code.
+Naturally, type 'y' to finish the installation. 
 
 ### Step2: Changing the color space of a frame and selecting a color to capture
 
