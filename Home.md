@@ -241,9 +241,9 @@ Great! We have successfully found out how to draw a box outside of a desired mon
 
 ### Final Step(Step 5): Appling everything to a video 
 
-OK. Let's put everything we've learnt together!
+Let's put everything we've learnt together:
 
-We start out code with an instruction to turn on the camera:
+We start by turning on the camera:
 
 ```python
 cap = cv.VideoCapture(0)
@@ -252,7 +252,7 @@ cap = cv.VideoCapture(0)
 
 This function turns on your webcam for recording.
 
-Then, start a while loop. We want to code to loop indefinitely until we shut it down. Put all the code in the while loop below:
+Then, in a while loop. We want to loop indefinitely until we shut it down. Put all the code in the while loop below:
 
 ```python
 while(1):
@@ -267,7 +267,7 @@ _, frame = cap.read()
 
 ```
 
-The frame is the picture that is taken by your webcam. Now we can apply everything we have just learnt to this picture:
+The frame is the picture that is taken by your webcam. Now we can apply every step we did above to the captured frame:
 
 
 step2:
@@ -319,7 +319,7 @@ step4:
 
 ```
 
-Do notice how I added in a median filter in step3. The median filter is commonly used in image processing to smooth out salt and pepper noise. Due to the quality of your webcam this step might be completely unnecessary. However, my webcam generated a lot of noise when I was working on this project and using a noise cancelling filter really helped prevent noise interfering with the object recognition task. 
+Do notice how I added in a median filter in step3. The median filter is commonly used in image processing to smooth out salt and pepper noise. Due to the quality of your webcam this step might be unnecessary. However, my webcam generated a lot of noise when I was working on this project and using a noise cancelling filter helped prevent noise interfering with the object recognition task. 
 
 Here is a clip of the result:
 
@@ -327,7 +327,7 @@ https://user-images.githubusercontent.com/107218842/217465337-28eff54a-dd5d-46f4
 
 <video src='[your URL here](https://user-images.githubusercontent.com/107218842/217465337-28eff54a-dd5d-46f4-934b-62a8b8111def.mp4)' width=180/>
 
-As you can see in the video. The findContour function still picked up noises from the lighting condition of the room as well as the camera. However, choosing the largest contour area allowed us to still track the blue card in my hand. 
+As you can see in the video. The `findContour()` function still picked up noises from the lighting condition of the room as well as the camera. However, choosing the largest contour area allowed us to still track the blue card in my hand. 
 
 Thank you for reading this tutorial. I hope you have learned something useful. 
 
