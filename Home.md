@@ -152,13 +152,19 @@ contours, hierarchy = cv2.findContours(image, mode, method)
 
 The function takes in 3 inputs. `image` is the binary image you have just created. `mode` and `method` are OpenCV objects that entails how the function should search for contours. We will use `mode = cv.RETR_TREE` and `method = cv.CHAIN_APPROX_SIMPLE`. Visit the OpenCV documentation for this function to learn more about these inputs. 
 
-Here is what the code will look like:
+I will now use the `cv2.findContours` on the binary mask we have created:
 
 ``` python
 contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
 ```
 
-Use the 'cv2.drawContours()` functions to draw the contours onto the picture:
+We can use the ['cv2.drawContours()`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc) function to draw the calculated contours lines onto a picture:
+
+``` python
+img_with_contour = cv2.drawContours(img, contours, contourchoice, color, thickness)
+```
+
+For the inputs to the function, `img` is the image you want to draw the contours onto, `contours` is the contour list you have generated. `contourchoice` let you choose which contour from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. `color` is a GBR array [G, B, R] of the contour lines you will be drawing, and `thickness` is an integer value of the thickness of the contour lines. 
 
 ``` python
 blu_with_contour = cv2.drawContours(blu, contours, -1, [0,0,255], 2)
@@ -171,13 +177,10 @@ Here are the results:
 
 <img src="https://user-images.githubusercontent.com/107218842/217414142-3add9418-3d8c-4ba1-82bc-3ae652b991be.png" width="500" height="350">
 
-First a quick explaination of 'cv2.drawContours()`:
 
-``` python
-img_with_contour = cv2.drawContours(img, contours, contourchoice, color, thickness)
-```
 
-img is the image you want to draw the contours onto, contours is the contour list you have generated. contourchoice let you choose which contours from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. color is a GBR array [G, B, R], and thickness is a integer value of the thickness of the contour line you want to draw. here is link to the documentation: https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc
+
+
 
 It is worth noting that I drew the contours onto the original image despite acquiring the contour through a binary mask. Well the 2 images have same dimensions and the entire point of generating a binary mask is to make it easier to find the contours on the original image. 
 
