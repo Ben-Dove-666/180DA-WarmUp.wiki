@@ -11,7 +11,7 @@ Image detection is an indispensable function of many modern technological innova
 **In this tutorial, you will learn how to detect and draw a contour box outside of a mono-colored object during a live stream captured by your laptop camera.**
 
 ## Software and materials required 
-* working laptop with webcam.
+* Working laptop with webcam.
 * Anaconda installed (if you don't have anaconda installed, please visit their [official website](https://docs.anaconda.com/anaconda/install/index.html) for download instructions.
 
 ## Let's get right into it!
@@ -20,7 +20,7 @@ Image detection is an indispensable function of many modern technological innova
 
 Before we start the project, it is a good practice to create a virtual environment for the project. If you have never heard of a virtual environment before, A virtual environment is a directory that contains a specific collection of packages that you have installed. By creating an environment for each of your projects, you avoid the troubles that may arise from different installed packages having conflicting dependencies. 
 
-**To create a new environment in Anaconda**, open up "Anaconda power shell prompt" (The fasted way to find this is to search it in your windows search bar).
+**To create a new environment in Anaconda**, open up "Anaconda power shell prompt" (The fastest way to find this is to search it in your windows search bar).
 
 ![image](https://user-images.githubusercontent.com/107218842/217170945-23e6426b-59f9-420f-a457-00ce460e9076.png)
 
@@ -34,7 +34,7 @@ You have now created an environment. Activate it by typing `conda activate YOURN
 
 ![envact](https://user-images.githubusercontent.com/107218842/217172030-c1c83b08-c038-4607-950b-cd53bf2064de.PNG)
 
-Notice that the (base) in front of the directory changed into (testenv). You are now operating in the environment you have just created.
+Notice that the (base) in front of the directory now reads (testenv). You are operating in the environment you have just created.
 
 **Let's install the necessary packages for the project!**
 
@@ -56,7 +56,7 @@ You will see the installation information. You can watch the progress bars as Op
 
 Naturally, type 'y' to finish the installation. 
 
-### Step 2: Changing the color space of a frame and selecting a color to capture
+### Step 2: Changing the color space of a frame & Selecting a color to capture
 
 Before we jump into a video stream, let's begin by thinking about one frame in the video, or a picture. 
 
@@ -94,7 +94,7 @@ Let's experiment with a single picture:
 
 <img src="https://user-images.githubusercontent.com/107218842/217353606-087d7b8d-4417-4237-9e29-d7299fcd1387.jpeg" width="500" height="300">
 
-I want to draw a contour box around the blue flower in the picture. Let's begin with what we have learned so far: 
+I want to draw a contour box around the blue flower in the picture. We should first begin with the steps introduced in step 1. 
 
 ``` python
 # read in image
@@ -128,7 +128,7 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-[`cv2.imshow( winname, mat )`](https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563) displays an image stored in `mat` in a new window with name `winname`. This function always assumes BGR format. 
+[`cv2.imshow(winname, mat)`](https://docs.opencv.org/4.x/d7/dfc/group__highgui.html#ga453d42fe4cb60e5723281a89973ee563) displays an image stored in `mat` in a new window with name `winname`. This function always assumes BGR format. 
 
 `cv2.waitKey(0)` displays the window infinitely until a key is pressed.
 
@@ -158,13 +158,13 @@ I will now use the `cv2.findContours` on the binary mask we have created:
 contours, hierachy = cv2.findContours(mask,cv.RETR_TREE,cv.CHAIN_APPROX_SIMPLE)
 ```
 
-We can use the [`cv2.drawContours()`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc) function to draw the calculated contours lines onto a picture:
+We can use the [`cv2.drawContours()`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc) function to draw the calculated contours on a picture:
 
 ``` python
 img_with_contour = cv2.drawContours(img, contours, contourchoice, color, thickness)
 ```
 
-For the inputs to the function, `img` is the image you want to draw the contours onto, `contours` is the contour list you have generated. `contourchoice` lets you choose which contour from the list you want to draw. you can refer to a desired contour by its index number in the list, or -1 to draw all contours. `color` is a GBR array [G, B, R] of the contour lines you will be drawing, and `thickness` is an integer value of the thickness of the contour lines. 
+Let me explain the inputs. `img` is the image you want to draw the contours onto, `contours` is the contour list you have generated. `contourchoice` lets you choose which contour from the list you want to draw. You can refer to a desired contour by its index number in the list, or -1 to draw all contours. `color` is a GBR array [G, B, R] of the contour lines you will be drawing, and `thickness` is an integer value of the thickness of the contour lines. 
 
 ``` python
 blu_with_contour = cv2.drawContours(blu, contours, -1, [0,0,255], 2)
@@ -179,7 +179,7 @@ Here are the results:
 
 I drew the contours onto the original image despite acquiring the contour through a binary mask, since the point of generating a binary mask is to make it easier to find the contours on the original image. 
 
-### Step4: choosing the right contour to draw a box around, and drawing the box
+### Step 4: Choosing the right contour to draw a box around & Drawing the box
 
 We have found all the contours within the image. Now we have to draw a box around the flower in the image.
 
@@ -204,9 +204,9 @@ cv2.destroyAllWindows()
 
 <img src="https://user-images.githubusercontent.com/107218842/217451565-c3ae9bc0-1b2e-425e-9c9f-c8b4fbbb5b63.png" width="500" height="350">
 
-[`cv2.boundingRect(arr)`](https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7) generates the dimensions for the smallest rectangle that would encompass a set of points `arr`. Since an element in the contour list is just a list of points that connects the contour lines. This function would give us the rectangle that would encompass a contoured object.
+[`cv2.boundingRect(arr)`](https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html#ga103fcbda2f540f3ef1c042d6a9b35ac7) generates the dimensions for the smallest rectangle that would encompass a set of points stored in the array `arr`. Since an element in the contour list is just a list of points that connects the contour lines. This function would give us the rectangle that would encompass a contoured object.
 
-[`out = cv2.rectangle(img, pt1, pt2, color, thickness)`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c ) draws a rectangle on `img` at the specified dimension outlined by `pt1` and `pt2`. `pt1` and `pt2` are both set of 2 points indicating the coordinate of the rectangle vertices. `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. Therefore the vertices of the box would be located at `(x, y)`, `(x+w, y+h)`. `Color` specifies the color of the lines of the box. Again, it assumes a GBR format of [G, B, R]. `Thickness` is a single integer value indicating the thickness of the line of the rectangle. 
+[`out = cv2.rectangle(img, pt1, pt2, color, thickness)`](https://docs.opencv.org/3.4/d6/d6e/group__imgproc__draw.html#ga346ac30b5c74e9b5137576c9ee9e0e8c ) draws a rectangle on `img` at the specified dimension outlined by `pt1` and `pt2`. `pt1` and `pt2` are both set of 2 coordinates locating the rectangle's vertices. `cv2.boundingRect(i)` outputted x, y as the diagonal vertices of the rectangle, and w, h as the width and height of the rectangle. Therefore, the vertices of the box would be located at `(x, y)`, `(x+w, y+h)`. `Color` specifies the color of the lines of the box. It assumes a GBR format of [G, B, R]. `Thickness` is a single integer value indicating the thickness of the line of the rectangle. 
 
 For this image, we want to select the contour with the largest area inside. We can find the area inside each contour by a simple function: `cv2.contourArea(contours[i])`. This function returns the area inside a specific contour item `contours[i]`. Let's find the largest contour area:
 
@@ -270,7 +270,7 @@ _, frame = cap.read()
 `frame` is the picture that is taken by your webcam. Now we can apply every step we did above to the captured frame:
 
 
-step2:
+Step 2:
 
 ``` python
     # Convert BGR to HSV
@@ -279,7 +279,7 @@ step2:
     lower_blue = np.array([80,50,50])
     upper_blue = np.array([130,255,255])
 ```
-step3:
+Step 3:
 
 ``` python
     # Threshold the HSV image to get only blue colors
@@ -297,7 +297,7 @@ step3:
     cv.drawContours(frame, contours, -1, 255, 3)
     
 ```
-step4:
+Step 4:
 
 ``` python
     #find largest contour area
@@ -335,13 +335,13 @@ Congratulations! You have just built a basic machine vision program with capabil
 
 Think briefly about the program. What are its drawbacks? Did it successfully detect the color you wanted to trace? Were there any difficulties you encountered that weren't covered in this tutorial?
 
-An apparent flaw of the program is that it can only detect a mono-colored object whose color is different from its background. The program may fail if you were to use it to trace a blue ball against a fish tank. How can we improve this? How can we design the program such that an object can be detected under any conditions? 
+An apparent flaw of the program is that it can only detect a mono-colored object whose color is different from its background. The program may fail if you were to use it to trace an Area 51 escapee disguised in front of a green screen. How can we improve this? How can we design the program such that an object can be detected under any conditions? 
 
 Well, that is a question many brilliant researchers are working tirelessly to solve. The modern solution to machine vision often incorporates deep learning neural networks trained on millions of images to be able to detect and categorize objects within an image. But even machine learning is no more than mathematics. Can our camera truly "see"? Does it really know the difference between a cat and a dog? 
 
 Perhaps one day it will. Perhaps you will create the first sentient camera, Perhaps this tutorial inspired you to embark on such an insurmountable journey. 
 
-Thank you for reading. I hope you have learned something useful. 
+Thanks for reading. I hope you have learned something useful. 
 
 ### Here is the entire code:
 
