@@ -142,7 +142,7 @@ Here is the output image:
 
 As you can see, the `inrange()` function has filtered the original image. The pixels with HSV values that was between the defined upper and lower bounds has been given a new value of 255. In GBR, 255 indicates maximum light, which would be white. The rest of the pixels in the image has been given a new value of 0. 0 indicates minimum light, which would be black. We call this image a binary mask since every value in the mask can only take on either of 2 values (0 or 255), making it binary. 
 
-The binary mask we have created makes it much easier for algorithms to detect contours with an image. **Find contours** with the functions below:
+The binary mask we have created makes it much easier for algorithms to detect contours within an image. **Find contours** with the functions below:
 
 ``` python
 contours, hierarchy = cv2.findContours(image, mode, method)
