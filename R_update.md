@@ -10,7 +10,7 @@ Before R there was S. S is a statistical programming language developed primaril
 
 "We wanted users to be able to begin in an interactive environment, where they did not consciously think of themselves as programming. Then as their needs became clearer and their sophistication increased, they should be able to slide gradually into programming, when the language and system aspects would become more important."[1]
 
-S was created both to provide its users both with a fully functional programming language as well as extended statistical analysis and visualization capabilities. 
+The S language was created both to provide its users both with a fully functional programming language as well as extended statistical analysis and visualization capabilities. 
 
 Following the doctrine behind S, Professors Ross Ihaka and Robert Gentleman at the University of Auckland developed R as a tool for teaching introductory statistics. R took inspirations from 2 languages: S and Scheme. It combined the syntax of S and semantics of Scheme to exploit the strength of both languages. Ihaka and Gentleman offer the following reason for adopting the syntax of S: "It provides a syntactic structure that expresses statistical ideas in a manner that statisticians feel comfortable with."[4] They also explains why scheme is chosen for building the underlying semantics: "Scheme concentrates on providing a small but powerful set of capabilities that are easily extended and can be used to solve a wide variety of problems."[4]
 
@@ -370,6 +370,18 @@ Note that the `echo = FALSE` parameter was added to the code chunk to prevent pr
 
 This guide outlines the basic syntax of R, and applications when this language is useful. By following this guide, the user should be able to understand data structures in R, manipulate data and export the results visually. The guide also covers R Markdown, which can be used to create aesthetically pleasing reports transcribing the code and the results. Further reading is available through some of the links attached, and a plethora of other learning resources can be found at the R website and the links attached. 
 
+### Added performance discussion 
+
+The R language offers its users powerful statistical tools and graphical interfaces. However, its performance leaves much to be desired. There are three major design choices of R that contributes to its poor performance: extreme dynamism, name lookup with mutable environments, and lazy evaluation of function arguments. These characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
+
+Extreme dynamism refers to the ability to change an object after its declaration. For example, in R, you can change the body and argument of a function, the class of an object, or adjust variables outside of current environment all without recompilation. A dynamic language offers the programmer extensive freedom for experimentation. A user can continuously modify the code to debug errors and create a satisfactory script. However, dynamism of R poses a challenge for its compiler. Since a compiler is unsure of the exact instructions for the machine, it needs to consider a range of possible options and iterate for the correct one. This increases the runtime of R instructions. 
+
+Here is an example of extreme dynamism in R:
+```R
+
+Name lookup with mutable environments refers to the property in R that a declared variable retains its name and value across different functions. 
+
+
 
 # Sources and Links
 Below is a list of resources that this wiki has allude to or has based information from:
@@ -383,4 +395,6 @@ Below is a list of resources that this wiki has allude to or has based informati
 [2]https://en.wikipedia.org/wiki/R_(programming_language)
 [3]https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
 [4]R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
+[5]http://adv-r.had.co.nz/Performance.html#language-performance
 ### end 
+
