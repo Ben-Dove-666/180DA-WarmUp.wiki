@@ -4,6 +4,14 @@ By: Terry Hu
 This guide is here to help with R syntax and how to use RStudio, now known as Posit. By copying the code in the code blocks, you will be able to follow along this tutorial. A version of this guide with all the compiled results can be found [here](https://github.com/Stingrey1/180DA-WarmUp/blob/main/R%20Intro.pdf). 
 
 ## History
+
+### ADDED History 
+Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. At its birth, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as an internal Statistical analysis environment [1] 
+
+
+
+
+
 R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. As a statistical programming language, R lacks the versatility of general purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
 
 R's core development team has been committed to documentation, and with continual dedication from the R community, core R libraries and functions are cataloged. Many packages and libraries exists for the language, and users can also write their own functions, increasing its flexibility. For advance programmers, R allows code written in C/C++ to be called and for the objects in R to be manipulated by the C/C++ code. 
@@ -362,3 +370,10 @@ Below is a list of resources that this wiki has allude to or has based informati
 * https://www.r-project.org/about.html
 * https://rmarkdown.rstudio.com/authoring_basics.html
 * https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
+
+### added sources 
+https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
+https://en.wikipedia.org/wiki/R_(programming_language)
+https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
+R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
+### end 
