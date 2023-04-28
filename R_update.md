@@ -372,16 +372,37 @@ This guide outlines the basic syntax of R, and applications when this language i
 
 ### Added performance discussion 
 
-The R language offers its users powerful statistical tools and graphical interfaces. However, its performance leaves much to be desired. There are three major design choices of R that contributes to its poor performance: extreme dynamism, name lookup with mutable environments, and lazy evaluation of function arguments. These characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
+The R language offers its users powerful statistical tools and graphical interfaces. However, its performance leaves much to be desired. Major design choices of R such as extreme dynamism, and lazy evaluation of function arguments contributes to its poor performance. These fundamental characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
 
-Extreme dynamism refers to the ability to change an object after its declaration. For example, in R, you can change the body and argument of a function, the class of an object, or adjust variables outside of current environment all without recompilation. A dynamic language offers the programmer extensive freedom for experimentation. A user can continuously modify the code to debug errors and create a satisfactory script. However, dynamism of R poses a challenge for its compiler. Since a compiler is unsure of the exact instructions for the machine, it needs to consider a range of possible options and iterate for the correct one. This increases the runtime of R instructions. 
+Extreme dynamism refers to the ability to change an object after its declaration. For example, in R, you can change the body and argument of a function, the class of an object, or adjust variables outside of current environment all without recompilation. A dynamic language offers the programmer extensive freedom for experimentation. A user can continuously modify the code to debug errors, test outputs and add functionalities. However, dynamism of R poses a challenge for its compiler. Since a compiler is unsure of the exact instructions for the machine, it needs to consider a range of possible options and iterate for the correct one. This increases the runtime of R instructions. 
 
-Here is an example of extreme dynamism in R:
+Here is an example of extreme dynamism in R[5]:
+
+```R
+x <- 0
+for (i in 1:1e6) {
+  x <- x + 1
+}
+```
+
+Unlike compiled languages such as C++ where the user has to declare the data type of a variable. In R a variable is dynamic. To perform the correct "+" function, the compiler has to decide whether x is an int, float or another datatype since different datatypes has different lower-level functions for adding. 
+
+Lazy evaluation of function arguments refers to the way functions arguments are compiled in R. Arguments of a function are not evaluated before the function call. Instead, arguments are combined with the information on the environment that they belong to, and both are evaluated by the compiler. 
+The policy of lazy arguments is added to allow users to pass its symbolic objects as arguments to a function. For example[5]:
+
 ```R
 
-Name lookup with mutable environments refers to the property in R that a declared variable retains its name and value across different functions. 
+curve <- function(expr, from, to) {
+    x <- seq(from, to, length=500)
+    y <- eval(substitute(expr))
+    plot(x, y, type="l")
+}
 
+curve(x^2 - 1, -2, 2)
+```
+The above code plots the function x^2-1 for a x values from -2 to 2. lazy evaluation allows the argument x^2-1 to be evaluated by substitute() first, then eval() and then eventually passes into the function. The ability to pass symbolic arguments into a function is very useful for working with statistical models and other mathematical functions. 
 
+Nonetheless, lazy evaluation increase runtime of since it is implemented in R by creating an object for each argument and its corresponding environment. Creation of these objects costs time. As a result, every additional argument in a function slows down its runtime. In most other programming languages slowdown associated with extra arguments are much lower. 
 
 # Sources and Links
 Below is a list of resources that this wiki has allude to or has based information from:
