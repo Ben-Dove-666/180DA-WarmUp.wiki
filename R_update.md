@@ -6,7 +6,7 @@ This guide is here to help with R syntax and how to use RStudio, now known as Po
 ## History
 
 ### Added History 
-Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. At its birth, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as an internal Statistical analysis environment. [1] John Chambers explains his purpose for building S:
+Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. Originally, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as a Statistical analysis environment. [1] John Chambers explains his purpose for building S:
 
 "We wanted users to be able to begin in an interactive environment, where they did not consciously think of themselves as programming. Then as their needs became clearer and their sophistication increased, they should be able to slide gradually into programming, when the language and system aspects would become more important."[1]
 
@@ -14,7 +14,7 @@ The S language was created both to provide its users both with a fully functiona
 
 Following the doctrine behind S, Professors Ross Ihaka and Robert Gentleman at the University of Auckland developed R as a tool for teaching introductory statistics. R took inspirations from 2 languages: S and Scheme. It combined the syntax of S and semantics of Scheme to exploit the strength of both languages. Ihaka and Gentleman offer the following reason for adopting the syntax of S: "It provides a syntactic structure that expresses statistical ideas in a manner that statisticians feel comfortable with."[4] They also explains why scheme is chosen for building the underlying semantics: "Scheme concentrates on providing a small but powerful set of capabilities that are easily extended and can be used to solve a wide variety of problems."[4]
 
-When R was born, S was only available to the general public commercially as S-PLUS. In 1993, R was made free to the public under the GNU, providing a accessible yet powerful statistical tool for users around the world. 
+When R was born, S was only available to the general public commercially as S-PLUS. In 1993, R was made free to the public under the GNU, providing an accessible yet powerful statistical tool for users around the world. 
 
 ### end 
 
@@ -372,9 +372,9 @@ This guide outlines the basic syntax of R, and applications when this language i
 
 ### Added performance discussion 
 
-The R language offers its users powerful statistical tools and graphical interfaces. However, its performance leaves much to be desired. Major design choices of R such as extreme dynamism, and lazy evaluation of function arguments contributes to its poor performance. These fundamental characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
+The R language offers its users powerful statistical tools and convenient graphical interfaces. However, its performance leaves much to be desired. Major design choices of R such as extreme dynamism and lazy evaluation of function arguments contributes to its poor performance. These fundamental characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
 
-Extreme dynamism refers to the ability to change an object after its declaration. For example, in R, you can change the body and argument of a function, the class of an object, or adjust variables outside of current environment all without recompilation. A dynamic language offers the programmer extensive freedom for experimentation. A user can continuously modify the code to debug errors, test outputs and add functionalities. However, dynamism of R poses a challenge for its compiler. Since a compiler is unsure of the exact instructions for the machine, it needs to consider a range of possible options and iterate for the correct one. This increases the runtime of R instructions. 
+Extreme dynamism refers to the ability to change an object after its declaration in R. For example, you can change the body and argument of a function, the class of an object, or adjust variables outside of current environment all without recompilation. A dynamic language offers the programmer extensive freedom for experimentation. A user can continuously modify the code to debug errors, test outputs and add functionalities. However, dynamism of R poses a challenge for its compiler. Since a compiler is unsure of the exact instructions for the machine, it needs to consider a range of possible options and iterate for the correct one. This increases the runtime of R instructions. 
 
 Here is an example of extreme dynamism in R[5]:
 
@@ -385,7 +385,7 @@ for (i in 1:1e6) {
 }
 ```
 
-Unlike compiled languages such as C++ where the user has to declare the data type of a variable. In R a variable is dynamic. To perform the correct "+" function, the compiler has to decide whether x is an int, float or another datatype since different datatypes has different lower-level functions for adding. 
+Unlike compiled languages such as C++ where the user has to declare the data type of a variable. In R a variable is dynamic. To perform the correct "+" function, the compiler has to decide whether x is an int, float or another datatype based on the value of x defined by the user since different datatypes has different lower-level functions for adding. 
 
 Lazy evaluation of function arguments refers to the way functions arguments are compiled in R. Arguments of a function are not evaluated before the function call. Instead, arguments are combined with the information on the environment that they belong to, and both are evaluated by the compiler. 
 The policy of lazy arguments is added to allow users to pass its symbolic objects as arguments to a function. For example[5]:
@@ -402,9 +402,9 @@ curve(x^2 - 1, -2, 2)
 ```
 The above code plots the function x^2-1 for a x values from -2 to 2. lazy evaluation allows the argument x^2-1 to be evaluated by substitute() first, then eval() and then eventually passes into the variable y in function curve(). The ability to pass symbolic arguments into a function is very useful for working with statistical models and other mathematical functions. 
 
-Nonetheless, lazy evaluation increase runtime of since it is implemented in R by creating an object for each argument and its corresponding environment. Creation of these objects costs time. As a result, every additional argument in a function slows down its runtime. In most other programming languages slowdown associated with extra arguments are much lower. 
+Nonetheless, lazy evaluation increase runtime of since R creates an object for each argument and its corresponding environment at compilation. Creation of each object costs time. As a result, every additional argument in a function slows down its runtime. In most other programming languages slowdown associated with extra arguments are much lower. 
 
-The extraordinary freedom and intuition R offers its users in their programming experience is not without its costs. Programmers should understand the limits of R before using R for their project. For simple tasks such as data visualization and statistical report of small to mid-sized data tables, the inefficiency of R is inconspicuous. However, for performing operations on large datasets such as training a neural network for image recognition, it is probably best to choose a more optimized language. 
+The extraordinary freedom and intuition R offers its users in their programming experience is not without its costs. Programmers should understand the limits of R before choosing R for their project. For simple tasks such as data visualization and statistical report of small to mid-sized data tables, the inefficiency of R is inconspicuous. However, for performing operations on large datasets such as training a neural network for image recognition, it is probably best to choose a more optimized language. 
 
 ### end 
 
