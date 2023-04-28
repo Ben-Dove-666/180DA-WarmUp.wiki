@@ -416,10 +416,10 @@ Below is a list of resources that this wiki has allude to or has based informati
 * https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
 
 ### added sources 
-*[1]https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
-*[2]https://en.wikipedia.org/wiki/R_(programming_language)
-*[3]https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
-*[4]R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
-*[5]http://adv-r.had.co.nz/Performance.html#language-performance
+* [1]https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
+* [2]https://en.wikipedia.org/wiki/R_(programming_language)
+* [3]https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
+* [4]R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
+* [5]http://adv-r.had.co.nz/Performance.html#language-performance
 ### end 
 
