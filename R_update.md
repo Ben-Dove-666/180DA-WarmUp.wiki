@@ -400,9 +400,13 @@ curve <- function(expr, from, to) {
 
 curve(x^2 - 1, -2, 2)
 ```
-The above code plots the function x^2-1 for a x values from -2 to 2. lazy evaluation allows the argument x^2-1 to be evaluated by substitute() first, then eval() and then eventually passes into the function. The ability to pass symbolic arguments into a function is very useful for working with statistical models and other mathematical functions. 
+The above code plots the function x^2-1 for a x values from -2 to 2. lazy evaluation allows the argument x^2-1 to be evaluated by substitute() first, then eval() and then eventually passes into the variable y in function curve(). The ability to pass symbolic arguments into a function is very useful for working with statistical models and other mathematical functions. 
 
 Nonetheless, lazy evaluation increase runtime of since it is implemented in R by creating an object for each argument and its corresponding environment. Creation of these objects costs time. As a result, every additional argument in a function slows down its runtime. In most other programming languages slowdown associated with extra arguments are much lower. 
+
+The extraordinary freedom and intuition R offers its users in their programming experience is not without its costs. Programmers should understand the limits of R before using R for their project. For simple tasks such as data visualization and statistical report of small to mid-sized data tables, the inefficiency of R is inconspicuous. However, for performing operations on large datasets such as training a neural network for image recognition, it is probably best to choose a more optimized language. 
+
+### end 
 
 # Sources and Links
 Below is a list of resources that this wiki has allude to or has based information from:
