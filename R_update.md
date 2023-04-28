@@ -14,7 +14,9 @@ S was created both to provide its users both with a fully functional programming
 
 Following the doctrine behind S, Professors Ross Ihaka and Robert Gentleman at the University of Auckland developed R as a tool for teaching introductory statistics. R took inspirations from 2 languages: S and Scheme. It combined the syntax of S and semantics of Scheme to exploit the strength of both languages. Ihaka and Gentleman offer the following reason for adopting the syntax of S: "It provides a syntactic structure that expresses statistical ideas in a manner that statisticians feel comfortable with."[4] They also explains why scheme is chosen for building the underlying semantics: "Scheme concentrates on providing a small but powerful set of capabilities that are easily extended and can be used to solve a wide variety of problems."[4]
 
+When R was born, S was only available to the general public commercially as S-PLUS. In 1993, R was made free to the public under the GNU, providing a accessible yet powerful statistical tool for users around the world. 
 
+### end 
 
 
 R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. As a statistical programming language, R lacks the versatility of general purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
