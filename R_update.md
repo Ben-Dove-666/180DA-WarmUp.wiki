@@ -5,9 +5,14 @@ This guide is here to help with R syntax and how to use RStudio, now known as Po
 
 ## History
 
-### ADDED History 
-Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. At its birth, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as an internal Statistical analysis environment [1] 
+### Added History 
+Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. At its birth, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as an internal Statistical analysis environment. [1] John Chambers explains his purpose for building S:
 
+"We wanted users to be able to begin in an interactive environment, where they did not consciously think of themselves as programming. Then as their needs became clearer and their sophistication increased, they should be able to slide gradually into programming, when the language and system aspects would become more important."[1]
+
+S was created both to provide its users both with a fully functional programming language as well as extended statistical analysis and visualization capabilities. 
+
+Following the doctrine behind S, Professors Ross Ihaka and Robert Gentleman at the University of Auckland developed R as a tool for teaching introductory statistics. R took inspirations from 2 languages: S and Scheme. It combined the syntax of S and semantics of Scheme to exploit the strength of both languages. Ihaka and Gentleman offer the following reason for adopting the syntax of S: "It provides a syntactic structure that expresses statistical ideas in a manner that statisticians feel comfortable with."[4] They also explains why scheme is chosen for building the underlying semantics: "Scheme concentrates on providing a small but powerful set of capabilities that are easily extended and can be used to solve a wide variety of problems."[4]
 
 
 
@@ -372,8 +377,8 @@ Below is a list of resources that this wiki has allude to or has based informati
 * https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
 
 ### added sources 
-https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
-https://en.wikipedia.org/wiki/R_(programming_language)
-https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
-R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
+[1]https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
+[2]https://en.wikipedia.org/wiki/R_(programming_language)
+[3]https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
+[4]R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
 ### end 
