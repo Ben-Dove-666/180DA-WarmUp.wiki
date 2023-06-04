@@ -362,7 +362,7 @@ plot(pressure)
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
 
 
-## performance
+## Performance
 
 The R language offers its users powerful statistical tools and convenient graphical interfaces. However, its performance leaves much to be desired. Major design choices of R such as extreme dynamism and lazy evaluation of function arguments contributes to its poor performance. These fundamental characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
 
