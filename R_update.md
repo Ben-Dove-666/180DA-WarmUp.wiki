@@ -5,7 +5,6 @@ This guide is here to help with R syntax and how to use RStudio, now known as Po
 
 ## History
 
-### Added History 
 Before R there was S. S is a statistical programming language developed primarily by John Chambers, Rick Becker and Allan Wilks at the Bell Laboratories between 1975 to 1976. Originally, S was implemented in Fortran, a scientific language developed by IBM that dates back to the 50s. S was created as a Statistical analysis environment. [1] John Chambers explains his purpose for building S:
 
 "We wanted users to be able to begin in an interactive environment, where they did not consciously think of themselves as programming. Then as their needs became clearer and their sophistication increased, they should be able to slide gradually into programming, when the language and system aspects would become more important."[1]
@@ -16,16 +15,13 @@ Following the doctrine behind S, Professors Ross Ihaka and Robert Gentleman at t
 
 When R was born, S was only available to the general public commercially as S-PLUS. In 1993, R was made free to the public under the GNU, providing an accessible yet powerful statistical tool for users around the world. 
 
-### end 
+## Introduction
 
-
-R is a programming language which focuses on statistical computing and graphics that was developed as a GNU Project. The GNU Project is part of the Free Software Movement that sought to make programs free to use for all. R is available under the terms of the Free Software Movement's GNU Public License, and is widely supported across systems including Windows, MacOS and Linux. As a statistical programming language, R lacks the versatility of general purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
+As a statistical programming language, R lacks the versatility of general-purpose languages such as Python or C++. However, R excels at statistical applications of large datasets, including matrix-array operations, data analysis and data visualization. 
 
 R's core development team has been committed to documentation, and with continual dedication from the R community, core R libraries and functions are cataloged. Many packages and libraries exists for the language, and users can also write their own functions, increasing its flexibility. For advance programmers, R allows code written in C/C++ to be called and for the objects in R to be manipulated by the C/C++ code. 
 
 One of the most common environments to run R is RStudio, which is now know as Posit; RStudio will be the IDE for which this wiki uses (but feel free to use other environments as well). 
-
-
 
 You can read more about the GNU Project [here](https://www.gnu.org/) or about the R Project [here](https://www.r-project.org/about.html). 
 
@@ -366,11 +362,7 @@ plot(pressure)
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
 
 
-# Conclusion
-
-This guide outlines the basic syntax of R, and applications when this language is useful. By following this guide, the user should be able to understand data structures in R, manipulate data and export the results visually. The guide also covers R Markdown, which can be used to create aesthetically pleasing reports transcribing the code and the results. Further reading is available through some of the links attached, and a plethora of other learning resources can be found at the R website and the links attached. 
-
-### Added performance discussion 
+## performance
 
 The R language offers its users powerful statistical tools and convenient graphical interfaces. However, its performance leaves much to be desired. Major design choices of R such as extreme dynamism and lazy evaluation of function arguments contributes to its poor performance. These fundamental characteristics of R offer its users with a more intuitive programming experience at the cost of time efficiency. 
 
@@ -406,7 +398,9 @@ Nonetheless, lazy evaluation increase runtime of since R creates an object for e
 
 The extraordinary freedom and intuition R offers its users in their programming experience is not without its costs. Programmers should understand the limits of R before choosing R for their project. For simple tasks such as data visualization and statistical report of small to mid-sized data tables, the inefficiency of R is inconspicuous. However, for performing operations on large datasets such as training a neural network for image recognition, it is probably best to choose a more optimized language. 
 
-### end 
+# Conclusion
+
+This guide outlines the basic syntax of R, and applications when this language is useful. By following this guide, the user should be able to understand data structures in R, manipulate data and export the results visually. The guide also covers R Markdown, which can be used to create aesthetically pleasing reports transcribing the code and the results. Further reading is available through some of the links attached, and a plethora of other learning resources can be found at the R website and the links attached. 
 
 # Sources and Links
 Below is a list of resources that this wiki has allude to or has based information from:
@@ -414,12 +408,10 @@ Below is a list of resources that this wiki has allude to or has based informati
 * https://www.r-project.org/about.html
 * https://rmarkdown.rstudio.com/authoring_basics.html
 * https://www.maths.usyd.edu.au/u/UG/SM/STAT3022/r/current/Misc/data-visualization-2.1.pdf
-
-### added sources 
 * [1]https://medium.com/@ArtisOne/r-overview-and-history-75ecb036d0df
 * [2]https://en.wikipedia.org/wiki/R_(programming_language)
 * [3]https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html
 * [4]R: A Language for Data Analysis and Graphics, Journal of Computational and Graphical Statistics, Vol. 5, No. 3 (Sep., 1996), pp. 299-314
 * [5]http://adv-r.had.co.nz/Performance.html#language-performance
-### end 
+
 
